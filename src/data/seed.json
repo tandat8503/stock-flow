@@ -1,0 +1,3014 @@
+{
+ "products": [
+  {
+   "id": 1,
+   "name": "Tán 3",
+   "group": "Tán xi",
+   "unit": "bao",
+   "openingQty": 4.5,
+   "minQty": null,
+   "kgPerUnit": 66.0,
+   "note": "File gốc ghi \"4 bao + 1/2 bao\"",
+   "sortOrder": 1,
+   "active": true
+  },
+  {
+   "id": 2,
+   "name": "Tán 4",
+   "group": "Tán xi",
+   "unit": "bao",
+   "openingQty": 138.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "",
+   "sortOrder": 2,
+   "active": true
+  },
+  {
+   "id": 3,
+   "name": "Tán 5",
+   "group": "Tán xi",
+   "unit": "bao",
+   "openingQty": 21.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "",
+   "sortOrder": 3,
+   "active": true
+  },
+  {
+   "id": 4,
+   "name": "Tán 6",
+   "group": "Tán xi",
+   "unit": "bao",
+   "openingQty": 30.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "",
+   "sortOrder": 4,
+   "active": true
+  },
+  {
+   "id": 5,
+   "name": "Tán 6 (v)",
+   "group": "Tán xi",
+   "unit": "bao",
+   "openingQty": 75.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "",
+   "sortOrder": 5,
+   "active": true
+  },
+  {
+   "id": 6,
+   "name": "Tán 8",
+   "group": "Tán xi",
+   "unit": "bao",
+   "openingQty": 228.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "",
+   "sortOrder": 6,
+   "active": true
+  },
+  {
+   "id": 7,
+   "name": "Tán 8 (v)",
+   "group": "Tán xi",
+   "unit": "bao",
+   "openingQty": 36.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "",
+   "sortOrder": 7,
+   "active": true
+  },
+  {
+   "id": 8,
+   "name": "Tán 10",
+   "group": "Tán xi",
+   "unit": "bao",
+   "openingQty": 324.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "File gốc ghi Total = 316, nhưng tồn đầu − xuất = 313",
+   "sortOrder": 8,
+   "active": true
+  },
+  {
+   "id": 9,
+   "name": "Tán 10 (m)",
+   "group": "Tán xi",
+   "unit": "bao",
+   "openingQty": 11.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "tán 9 li 6",
+   "sortOrder": 9,
+   "active": true
+  },
+  {
+   "id": 10,
+   "name": "Tán 10 (v)",
+   "group": "Tán xi",
+   "unit": "bao",
+   "openingQty": 136.0,
+   "minQty": null,
+   "kgPerUnit": null,
+   "note": "",
+   "sortOrder": 10,
+   "active": true
+  },
+  {
+   "id": 11,
+   "name": "Tán 12",
+   "group": "Tán xi",
+   "unit": "bao",
+   "openingQty": 100.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "",
+   "sortOrder": 11,
+   "active": true
+  },
+  {
+   "id": 12,
+   "name": "Tán 12 (v)",
+   "group": "Tán xi",
+   "unit": "bao",
+   "openingQty": 16.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "Tồn 3",
+   "sortOrder": 12,
+   "active": true
+  },
+  {
+   "id": 13,
+   "name": "Tán 14",
+   "group": "Tán xi",
+   "unit": "bao",
+   "openingQty": 61.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "",
+   "sortOrder": 13,
+   "active": true
+  },
+  {
+   "id": 14,
+   "name": "Tán 18",
+   "group": "Tán xi",
+   "unit": "bao",
+   "openingQty": 9.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "",
+   "sortOrder": 14,
+   "active": true
+  },
+  {
+   "id": 15,
+   "name": "Tán 20",
+   "group": "Tán xi",
+   "unit": "bao",
+   "openingQty": 33.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "Tồn 22",
+   "sortOrder": 15,
+   "active": true
+  },
+  {
+   "id": 16,
+   "name": "Tán 20 (m)",
+   "group": "Tán xi",
+   "unit": "bao",
+   "openingQty": 0,
+   "minQty": null,
+   "kgPerUnit": null,
+   "note": "Mặt hàng mới, thêm từ phiếu nhập 25/11/2026",
+   "sortOrder": 16,
+   "active": true
+  },
+  {
+   "id": 17,
+   "name": "Tán 22",
+   "group": "Tán xi",
+   "unit": "bao",
+   "openingQty": 0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "Mặt hàng mới, thêm từ phiếu nhập 25/11/2026",
+   "sortOrder": 17,
+   "active": true
+  },
+  {
+   "id": 18,
+   "name": "Tán 24",
+   "group": "Tán xi",
+   "unit": "bao",
+   "openingQty": 25.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "",
+   "sortOrder": 18,
+   "active": true
+  },
+  {
+   "id": 19,
+   "name": "Tán 27",
+   "group": "Tán xi",
+   "unit": "bao",
+   "openingQty": 0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "Mặt hàng mới, thêm từ phiếu nhập 25/11/2026",
+   "sortOrder": 19,
+   "active": true
+  },
+  {
+   "id": 20,
+   "name": "Tán 42",
+   "group": "Tán xi",
+   "unit": "bao",
+   "openingQty": 29.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "",
+   "sortOrder": 20,
+   "active": true
+  },
+  {
+   "id": 21,
+   "name": "Tán đen M16",
+   "group": "Tán đen",
+   "unit": "thùng",
+   "openingQty": 85.0,
+   "minQty": null,
+   "kgPerUnit": null,
+   "note": "",
+   "sortOrder": 21,
+   "active": true
+  },
+  {
+   "id": 22,
+   "name": "Tán đen M18",
+   "group": "Tán đen",
+   "unit": "thùng",
+   "openingQty": 20.0,
+   "minQty": null,
+   "kgPerUnit": null,
+   "note": "",
+   "sortOrder": 22,
+   "active": true
+  },
+  {
+   "id": 23,
+   "name": "Tán đen M20",
+   "group": "Tán đen",
+   "unit": "thùng",
+   "openingQty": 98.0,
+   "minQty": null,
+   "kgPerUnit": null,
+   "note": "",
+   "sortOrder": 23,
+   "active": true
+  },
+  {
+   "id": 24,
+   "name": "Tán đen M22",
+   "group": "Tán đen",
+   "unit": "thùng",
+   "openingQty": 15.0,
+   "minQty": null,
+   "kgPerUnit": null,
+   "note": "",
+   "sortOrder": 24,
+   "active": true
+  },
+  {
+   "id": 25,
+   "name": "Tán đen M24",
+   "group": "Tán đen",
+   "unit": "thùng",
+   "openingQty": 73.0,
+   "minQty": null,
+   "kgPerUnit": null,
+   "note": "",
+   "sortOrder": 25,
+   "active": true
+  },
+  {
+   "id": 26,
+   "name": "Tán đen M39",
+   "group": "Tán đen",
+   "unit": "thùng",
+   "openingQty": 83.0,
+   "minQty": null,
+   "kgPerUnit": null,
+   "note": "",
+   "sortOrder": 26,
+   "active": true
+  },
+  {
+   "id": 27,
+   "name": "Tán rút 5",
+   "group": "Tán rút",
+   "unit": "bao",
+   "openingQty": 8.0,
+   "minQty": null,
+   "kgPerUnit": 56.6,
+   "note": "Tồn đầu lấy từ cột Total (file gốc trống cột Số lượng); Tồn 6",
+   "sortOrder": 27,
+   "active": true
+  },
+  {
+   "id": 28,
+   "name": "Tán rút 8",
+   "group": "Tán rút",
+   "unit": "bao",
+   "openingQty": 15.5,
+   "minQty": null,
+   "kgPerUnit": 59.0,
+   "note": "Tồn đầu lấy từ cột Total (file gốc trống cột Số lượng); File gốc ghi \"15 + 0,5 bao\"",
+   "sortOrder": 28,
+   "active": true
+  },
+  {
+   "id": 29,
+   "name": "Tán rút 8 (v)",
+   "group": "Tán rút",
+   "unit": "bao",
+   "openingQty": 5.0,
+   "minQty": null,
+   "kgPerUnit": 56.0,
+   "note": "Tồn đầu lấy từ cột Total (file gốc trống cột Số lượng); File gốc ghi \"1 bao\"; Tồn 4",
+   "sortOrder": 29,
+   "active": true
+  },
+  {
+   "id": 30,
+   "name": "Tán rút 10",
+   "group": "Tán rút",
+   "unit": "bao",
+   "openingQty": 8.0,
+   "minQty": null,
+   "kgPerUnit": 55.0,
+   "note": "Tồn đầu lấy từ cột Total (file gốc trống cột Số lượng); File gốc ghi \"8 Bao\"",
+   "sortOrder": 30,
+   "active": true
+  },
+  {
+   "id": 31,
+   "name": "Keo 4",
+   "group": "Keo",
+   "unit": "bao",
+   "openingQty": 0,
+   "minQty": null,
+   "kgPerUnit": 56.0,
+   "note": "Mặt hàng mới, thêm từ phiếu nhập 25/11/2026",
+   "sortOrder": 31,
+   "active": true
+  },
+  {
+   "id": 32,
+   "name": "Keo 5",
+   "group": "Keo",
+   "unit": "bao",
+   "openingQty": 12.0,
+   "minQty": null,
+   "kgPerUnit": 56.0,
+   "note": "",
+   "sortOrder": 32,
+   "active": true
+  },
+  {
+   "id": 33,
+   "name": "Keo 6",
+   "group": "Keo",
+   "unit": "bao",
+   "openingQty": 15.0,
+   "minQty": null,
+   "kgPerUnit": 57.0,
+   "note": "",
+   "sortOrder": 33,
+   "active": true
+  },
+  {
+   "id": 34,
+   "name": "Keo 10 (m)",
+   "group": "Keo",
+   "unit": "bao",
+   "openingQty": 5.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "",
+   "sortOrder": 34,
+   "active": true
+  },
+  {
+   "id": 35,
+   "name": "Keo 12 (m)",
+   "group": "Keo",
+   "unit": "bao",
+   "openingQty": 15.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "",
+   "sortOrder": 35,
+   "active": true
+  },
+  {
+   "id": 36,
+   "name": "Keo 14 (m)",
+   "group": "Keo",
+   "unit": "bao",
+   "openingQty": 13.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "",
+   "sortOrder": 36,
+   "active": true
+  },
+  {
+   "id": 37,
+   "name": "Keo 14 (d)",
+   "group": "Keo",
+   "unit": "bao",
+   "openingQty": 3.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "",
+   "sortOrder": 37,
+   "active": true
+  },
+  {
+   "id": 38,
+   "name": "Keo 16",
+   "group": "Keo",
+   "unit": "bao",
+   "openingQty": 1.0,
+   "minQty": null,
+   "kgPerUnit": 46.0,
+   "note": "",
+   "sortOrder": 38,
+   "active": true
+  },
+  {
+   "id": 39,
+   "name": "Keo 18",
+   "group": "Keo",
+   "unit": "bao",
+   "openingQty": 4.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "",
+   "sortOrder": 39,
+   "active": true
+  },
+  {
+   "id": 40,
+   "name": "Keo 20",
+   "group": "Keo",
+   "unit": "bao",
+   "openingQty": 5.0,
+   "minQty": null,
+   "kgPerUnit": 46.0,
+   "note": "",
+   "sortOrder": 40,
+   "active": true
+  },
+  {
+   "id": 41,
+   "name": "Keo 24",
+   "group": "Keo",
+   "unit": "bao",
+   "openingQty": 1.5,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "File gốc ghi \"1 + 1/2 bao\"",
+   "sortOrder": 41,
+   "active": true
+  },
+  {
+   "id": 42,
+   "name": "Chuồn 4",
+   "group": "Chuồn",
+   "unit": "bao",
+   "openingQty": 2.0,
+   "minQty": null,
+   "kgPerUnit": 51.0,
+   "note": "",
+   "sortOrder": 42,
+   "active": true
+  },
+  {
+   "id": 43,
+   "name": "Chuồn 5",
+   "group": "Chuồn",
+   "unit": "bao",
+   "openingQty": 0,
+   "minQty": null,
+   "kgPerUnit": 51.0,
+   "note": "Mặt hàng mới, thêm từ phiếu nhập 25/11/2026",
+   "sortOrder": 43,
+   "active": true
+  },
+  {
+   "id": 44,
+   "name": "Chuồn 6",
+   "group": "Chuồn",
+   "unit": "bao",
+   "openingQty": 0,
+   "minQty": null,
+   "kgPerUnit": 52.5,
+   "note": "File gốc không có số tồn đầu – cần kiểm kê lại; File gốc ghi: Đã hết hàng",
+   "sortOrder": 44,
+   "active": true
+  },
+  {
+   "id": 45,
+   "name": "Chuồn 8",
+   "group": "Chuồn",
+   "unit": "bao",
+   "openingQty": 8.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "",
+   "sortOrder": 45,
+   "active": true
+  },
+  {
+   "id": 46,
+   "name": "Chuồn 10",
+   "group": "Chuồn",
+   "unit": "bao",
+   "openingQty": 5.0,
+   "minQty": null,
+   "kgPerUnit": null,
+   "note": "",
+   "sortOrder": 46,
+   "active": true
+  },
+  {
+   "id": 47,
+   "name": "Chuồn 12",
+   "group": "Chuồn",
+   "unit": "bao",
+   "openingQty": 6.0,
+   "minQty": null,
+   "kgPerUnit": 42.5,
+   "note": "",
+   "sortOrder": 47,
+   "active": true
+  },
+  {
+   "id": 48,
+   "name": "Nối 6",
+   "group": "Nối",
+   "unit": "bao",
+   "openingQty": 5.0,
+   "minQty": null,
+   "kgPerUnit": null,
+   "note": "",
+   "sortOrder": 48,
+   "active": true
+  },
+  {
+   "id": 49,
+   "name": "Nối 8",
+   "group": "Nối",
+   "unit": "bao",
+   "openingQty": 6.0,
+   "minQty": null,
+   "kgPerUnit": null,
+   "note": "",
+   "sortOrder": 49,
+   "active": true
+  },
+  {
+   "id": 50,
+   "name": "Nối 10",
+   "group": "Nối",
+   "unit": "bao",
+   "openingQty": 37.0,
+   "minQty": null,
+   "kgPerUnit": 32.0,
+   "note": "",
+   "sortOrder": 50,
+   "active": true
+  },
+  {
+   "id": 51,
+   "name": "Nối 12",
+   "group": "Nối",
+   "unit": "bao",
+   "openingQty": 17.0,
+   "minQty": null,
+   "kgPerUnit": 30.0,
+   "note": "",
+   "sortOrder": 51,
+   "active": true
+  },
+  {
+   "id": 52,
+   "name": "Bầu 4",
+   "group": "Bầu",
+   "unit": "bao",
+   "openingQty": 2.0,
+   "minQty": null,
+   "kgPerUnit": 60.0,
+   "note": "",
+   "sortOrder": 52,
+   "active": true
+  },
+  {
+   "id": 53,
+   "name": "Bầu 5",
+   "group": "Bầu",
+   "unit": "bao",
+   "openingQty": 0,
+   "minQty": null,
+   "kgPerUnit": 56.0,
+   "note": "Mặt hàng mới, thêm từ phiếu nhập 25/11/2026",
+   "sortOrder": 53,
+   "active": true
+  },
+  {
+   "id": 54,
+   "name": "Bầu 6",
+   "group": "Bầu",
+   "unit": "bao",
+   "openingQty": 23.0,
+   "minQty": null,
+   "kgPerUnit": 56.0,
+   "note": "Tồn đầu lấy từ cột Total (file gốc trống cột Số lượng)",
+   "sortOrder": 54,
+   "active": true
+  },
+  {
+   "id": 55,
+   "name": "Bầu 8",
+   "group": "Bầu",
+   "unit": "bao",
+   "openingQty": 47.0,
+   "minQty": null,
+   "kgPerUnit": 54.0,
+   "note": "",
+   "sortOrder": 55,
+   "active": true
+  },
+  {
+   "id": 56,
+   "name": "Bầu 10",
+   "group": "Bầu",
+   "unit": "bao",
+   "openingQty": 18.666666666666668,
+   "minQty": null,
+   "kgPerUnit": 52.5,
+   "note": "File gốc ghi \"18 + 2/3 bao\"",
+   "sortOrder": 56,
+   "active": true
+  },
+  {
+   "id": 57,
+   "name": "Bầu 12",
+   "group": "Bầu",
+   "unit": "bao",
+   "openingQty": 12.0,
+   "minQty": null,
+   "kgPerUnit": null,
+   "note": "",
+   "sortOrder": 57,
+   "active": true
+  },
+  {
+   "id": 58,
+   "name": "Bầu 16",
+   "group": "Bầu",
+   "unit": "bao",
+   "openingQty": 18.666666666666668,
+   "minQty": null,
+   "kgPerUnit": 54.5,
+   "note": "File gốc ghi \"18 + 2/3 bao\"",
+   "sortOrder": 58,
+   "active": true
+  },
+  {
+   "id": 59,
+   "name": "Bầu 20",
+   "group": "Bầu",
+   "unit": "bao",
+   "openingQty": 5.0,
+   "minQty": null,
+   "kgPerUnit": null,
+   "note": "",
+   "sortOrder": 59,
+   "active": true
+  },
+  {
+   "id": 60,
+   "name": "Bầu 24",
+   "group": "Bầu",
+   "unit": "bao",
+   "openingQty": 5.0,
+   "minQty": null,
+   "kgPerUnit": 60.0,
+   "note": "",
+   "sortOrder": 60,
+   "active": true
+  },
+  {
+   "id": 61,
+   "name": "LĐ 4",
+   "group": "Long đền",
+   "unit": "bao",
+   "openingQty": 1.0,
+   "minQty": null,
+   "kgPerUnit": null,
+   "note": "File gốc không có số tồn đầu – cần kiểm kê lại",
+   "sortOrder": 61,
+   "active": true
+  },
+  {
+   "id": 62,
+   "name": "LĐ 5",
+   "group": "Long đền",
+   "unit": "bao",
+   "openingQty": 16.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "",
+   "sortOrder": 62,
+   "active": true
+  },
+  {
+   "id": 63,
+   "name": "LĐ 6",
+   "group": "Long đền",
+   "unit": "bao",
+   "openingQty": 19.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "",
+   "sortOrder": 63,
+   "active": true
+  },
+  {
+   "id": 64,
+   "name": "LĐ 8 khoá 12",
+   "group": "Long đền",
+   "unit": "bao",
+   "openingQty": 9.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "",
+   "sortOrder": 64,
+   "active": true
+  },
+  {
+   "id": 65,
+   "name": "LĐ 8 khoá 13",
+   "group": "Long đền",
+   "unit": "bao",
+   "openingQty": 39.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "",
+   "sortOrder": 65,
+   "active": true
+  },
+  {
+   "id": 66,
+   "name": "LĐ 10",
+   "group": "Long đền",
+   "unit": "bao",
+   "openingQty": 23.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "",
+   "sortOrder": 66,
+   "active": true
+  },
+  {
+   "id": 67,
+   "name": "Đạn 6",
+   "group": "Đạn",
+   "unit": "thùng",
+   "openingQty": 66.0,
+   "minQty": null,
+   "kgPerUnit": null,
+   "note": "",
+   "sortOrder": 67,
+   "active": true
+  },
+  {
+   "id": 68,
+   "name": "Đạn 8",
+   "group": "Đạn",
+   "unit": "thùng",
+   "openingQty": 0,
+   "minQty": null,
+   "kgPerUnit": 20.26,
+   "note": "Mặt hàng mới, thêm từ phiếu nhập 25/11/2026",
+   "sortOrder": 68,
+   "active": true
+  },
+  {
+   "id": 69,
+   "name": "Đạn 10",
+   "group": "Đạn",
+   "unit": "thùng",
+   "openingQty": 93.0,
+   "minQty": null,
+   "kgPerUnit": 20.76,
+   "note": "",
+   "sortOrder": 69,
+   "active": true
+  },
+  {
+   "id": 70,
+   "name": "Đạn 12",
+   "group": "Đạn",
+   "unit": "thùng",
+   "openingQty": 0,
+   "minQty": null,
+   "kgPerUnit": 31.9,
+   "note": "Mặt hàng mới, thêm từ phiếu nhập 25/11/2026",
+   "sortOrder": 70,
+   "active": true
+  },
+  {
+   "id": 71,
+   "name": "Đạn 14",
+   "group": "Đạn",
+   "unit": "thùng",
+   "openingQty": 7.0,
+   "minQty": null,
+   "kgPerUnit": null,
+   "note": "",
+   "sortOrder": 71,
+   "active": true
+  },
+  {
+   "id": 72,
+   "name": "Đạn 16",
+   "group": "Đạn",
+   "unit": "thùng",
+   "openingQty": 13.0,
+   "minQty": null,
+   "kgPerUnit": null,
+   "note": "",
+   "sortOrder": 72,
+   "active": true
+  },
+  {
+   "id": 73,
+   "name": "Đạn 20",
+   "group": "Đạn",
+   "unit": "thùng",
+   "openingQty": 0,
+   "minQty": null,
+   "kgPerUnit": null,
+   "note": "Mặt hàng mới, thêm từ phiếu nhập 25/11/2026",
+   "sortOrder": 73,
+   "active": true
+  },
+  {
+   "id": 74,
+   "name": "NN 8",
+   "group": "Đạn nhúng nóng",
+   "unit": "thùng",
+   "openingQty": 36.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "",
+   "sortOrder": 74,
+   "active": true
+  },
+  {
+   "id": 75,
+   "name": "NN 10",
+   "group": "Đạn nhúng nóng",
+   "unit": "thùng",
+   "openingQty": 38.5,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "File gốc ghi \"38 + 0,5 bao\"",
+   "sortOrder": 75,
+   "active": true
+  },
+  {
+   "id": 76,
+   "name": "NN 12",
+   "group": "Đạn nhúng nóng",
+   "unit": "thùng",
+   "openingQty": 16.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "",
+   "sortOrder": 76,
+   "active": true
+  },
+  {
+   "id": 77,
+   "name": "NN 14",
+   "group": "Đạn nhúng nóng",
+   "unit": "thùng",
+   "openingQty": 34.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "",
+   "sortOrder": 77,
+   "active": true
+  },
+  {
+   "id": 78,
+   "name": "NN 16",
+   "group": "Đạn nhúng nóng",
+   "unit": "thùng",
+   "openingQty": 68.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "",
+   "sortOrder": 78,
+   "active": true
+  },
+  {
+   "id": 79,
+   "name": "NN 18",
+   "group": "Đạn nhúng nóng",
+   "unit": "thùng",
+   "openingQty": 35.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "",
+   "sortOrder": 79,
+   "active": true
+  },
+  {
+   "id": 80,
+   "name": "NN 20",
+   "group": "Đạn nhúng nóng",
+   "unit": "thùng",
+   "openingQty": 0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "File gốc không có số tồn đầu – cần kiểm kê lại",
+   "sortOrder": 80,
+   "active": true
+  },
+  {
+   "id": 81,
+   "name": "NN 22",
+   "group": "Đạn nhúng nóng",
+   "unit": "thùng",
+   "openingQty": 57.5,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "File gốc ghi \"57 + 1/2 bao\"",
+   "sortOrder": 81,
+   "active": true
+  },
+  {
+   "id": 82,
+   "name": "NN 24",
+   "group": "Đạn nhúng nóng",
+   "unit": "thùng",
+   "openingQty": 57.5,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "File gốc ghi \"57 + 0.5 bao\"; File gốc ghi Total = 51, nhưng tồn đầu − xuất = 50.5",
+   "sortOrder": 82,
+   "active": true
+  },
+  {
+   "id": 83,
+   "name": "LĐ Gai 6",
+   "group": "Long đền",
+   "unit": "bao",
+   "openingQty": 0,
+   "minQty": null,
+   "kgPerUnit": 47.0,
+   "note": "",
+   "sortOrder": 83,
+   "active": true
+  },
+  {
+   "id": 84,
+   "name": "LĐ Gai 8",
+   "group": "Long đền",
+   "unit": "bao",
+   "openingQty": 0,
+   "minQty": null,
+   "kgPerUnit": null,
+   "note": "tồn 0",
+   "sortOrder": 84,
+   "active": true
+  },
+  {
+   "id": 85,
+   "name": "Tán rút 6",
+   "group": "Tán rút",
+   "unit": "bao",
+   "openingQty": 0,
+   "minQty": null,
+   "kgPerUnit": null,
+   "note": "",
+   "sortOrder": 85,
+   "active": true
+  },
+  {
+   "id": 86,
+   "name": "Keo 6 (d)",
+   "group": "Keo",
+   "unit": "bao",
+   "openingQty": 0,
+   "minQty": null,
+   "kgPerUnit": null,
+   "note": "",
+   "sortOrder": 86,
+   "active": true
+  },
+  {
+   "id": 87,
+   "name": "Keo 8 (d)",
+   "group": "Keo",
+   "unit": "bao",
+   "openingQty": 0,
+   "minQty": null,
+   "kgPerUnit": null,
+   "note": "",
+   "sortOrder": 87,
+   "active": true
+  },
+  {
+   "id": 88,
+   "name": "Keo 10 (d)",
+   "group": "Keo",
+   "unit": "bao",
+   "openingQty": 0,
+   "minQty": null,
+   "kgPerUnit": 60.0,
+   "note": "",
+   "sortOrder": 88,
+   "active": true
+  },
+  {
+   "id": 89,
+   "name": "Keo 12 (d)",
+   "group": "Keo",
+   "unit": "bao",
+   "openingQty": 0,
+   "minQty": null,
+   "kgPerUnit": 60.0,
+   "note": "",
+   "sortOrder": 89,
+   "active": true
+  },
+  {
+   "id": 90,
+   "name": "Tán rút 10 (v)",
+   "group": "Tán rút",
+   "unit": "bao",
+   "openingQty": 1.0,
+   "minQty": null,
+   "kgPerUnit": 50.0,
+   "note": "",
+   "sortOrder": 90,
+   "active": true
+  },
+  {
+   "id": 91,
+   "name": "Tán rút 6 (v)",
+   "group": "Tán rút",
+   "unit": "bao",
+   "openingQty": 3.0,
+   "minQty": null,
+   "kgPerUnit": 51.3,
+   "note": "",
+   "sortOrder": 91,
+   "active": true
+  },
+  {
+   "id": 92,
+   "name": "Tán rút tròn 6",
+   "group": "Tán rút",
+   "unit": "bao",
+   "openingQty": 3.0,
+   "minQty": null,
+   "kgPerUnit": 52.3,
+   "note": "",
+   "sortOrder": 92,
+   "active": true
+  },
+  {
+   "id": 93,
+   "name": "Tán rút tròn vàng 8",
+   "group": "Tán rút",
+   "unit": "bao",
+   "openingQty": 4.0,
+   "minQty": null,
+   "kgPerUnit": 56.0,
+   "note": "",
+   "sortOrder": 93,
+   "active": true
+  },
+  {
+   "id": 94,
+   "name": "LĐ 12 (m)",
+   "group": "Long đền",
+   "unit": "bao",
+   "openingQty": 1.0,
+   "minQty": null,
+   "kgPerUnit": null,
+   "note": "",
+   "sortOrder": 94,
+   "active": true
+  },
+  {
+   "id": 95,
+   "name": "Tán phe 5",
+   "group": "Tán phe",
+   "unit": "bao",
+   "openingQty": 2.0,
+   "minQty": null,
+   "kgPerUnit": 61.5,
+   "note": "",
+   "sortOrder": 95,
+   "active": true
+  },
+  {
+   "id": 96,
+   "name": "Tán phe 6",
+   "group": "Tán phe",
+   "unit": "bao",
+   "openingQty": 4.0,
+   "minQty": null,
+   "kgPerUnit": 55.0,
+   "note": "",
+   "sortOrder": 96,
+   "active": true
+  },
+  {
+   "id": 97,
+   "name": "Tán phe 8",
+   "group": "Tán phe",
+   "unit": "bao",
+   "openingQty": 3.0,
+   "minQty": null,
+   "kgPerUnit": 47.5,
+   "note": "",
+   "sortOrder": 97,
+   "active": true
+  },
+  {
+   "id": 98,
+   "name": "Tán phe 10",
+   "group": "Tán phe",
+   "unit": "bao",
+   "openingQty": 5.0,
+   "minQty": null,
+   "kgPerUnit": 57.0,
+   "note": "",
+   "sortOrder": 98,
+   "active": true
+  },
+  {
+   "id": 99,
+   "name": "Tán phe 12",
+   "group": "Tán phe",
+   "unit": "bao",
+   "openingQty": 5.0,
+   "minQty": null,
+   "kgPerUnit": 56.0,
+   "note": "",
+   "sortOrder": 99,
+   "active": true
+  }
+ ],
+ "receipts": [
+  {
+   "date": "2026-11-25",
+   "productId": 68,
+   "qty": 100.0,
+   "kg": 20.26,
+   "sourceName": "DAN m8",
+   "note": null,
+   "createdAt": "2026-11-25T00:00:00"
+  },
+  {
+   "date": "2026-11-25",
+   "productId": 69,
+   "qty": 60.0,
+   "kg": 20.76,
+   "sourceName": "DAN m10",
+   "note": null,
+   "createdAt": "2026-11-25T00:00:00"
+  },
+  {
+   "date": "2026-11-25",
+   "productId": 70,
+   "qty": 50.0,
+   "kg": 31.9,
+   "sourceName": "DAN m12",
+   "note": null,
+   "createdAt": "2026-11-25T00:00:00"
+  },
+  {
+   "date": "2026-11-25",
+   "productId": 73,
+   "qty": 20.0,
+   "kg": 20.0,
+   "sourceName": "DAN m20",
+   "note": null,
+   "createdAt": "2026-11-25T00:00:00"
+  },
+  {
+   "date": "2026-11-25",
+   "productId": 49,
+   "qty": 40.0,
+   "kg": 29.0,
+   "sourceName": "DAI m8",
+   "note": "Phiếu ghi DAI – \"Tán nối\"",
+   "createdAt": "2026-11-25T00:00:00"
+  },
+  {
+   "date": "2026-11-25",
+   "productId": 50,
+   "qty": 20.0,
+   "kg": 32.0,
+   "sourceName": "DAI m10",
+   "note": "Phiếu ghi DAI – \"Tán nối\"",
+   "createdAt": "2026-11-25T00:00:00"
+  },
+  {
+   "date": "2026-11-25",
+   "productId": 3,
+   "qty": 20.0,
+   "kg": 50.0,
+   "sourceName": "TAN m5 xi",
+   "note": null,
+   "createdAt": "2026-11-25T00:00:00"
+  },
+  {
+   "date": "2026-11-25",
+   "productId": 4,
+   "qty": 80.0,
+   "kg": 50.0,
+   "sourceName": "TAN m6 xi/d",
+   "note": null,
+   "createdAt": "2026-11-25T00:00:00"
+  },
+  {
+   "date": "2026-11-25",
+   "productId": 14,
+   "qty": 36.0,
+   "kg": 50.0,
+   "sourceName": "TAN m18 xi",
+   "note": null,
+   "createdAt": "2026-11-25T00:00:00"
+  },
+  {
+   "date": "2026-11-25",
+   "productId": 16,
+   "qty": 24.0,
+   "kg": 50.0,
+   "sourceName": "TAN m20 xi/m",
+   "note": null,
+   "createdAt": "2026-11-25T00:00:00"
+  },
+  {
+   "date": "2026-11-25",
+   "productId": 17,
+   "qty": 20.0,
+   "kg": 50.0,
+   "sourceName": "TAN m22 xi",
+   "note": null,
+   "createdAt": "2026-11-25T00:00:00"
+  },
+  {
+   "date": "2026-11-25",
+   "productId": 19,
+   "qty": 30.0,
+   "kg": 50.0,
+   "sourceName": "TAN m27 xi",
+   "note": null,
+   "createdAt": "2026-11-25T00:00:00"
+  },
+  {
+   "date": "2026-11-25",
+   "productId": 83,
+   "qty": 3.0,
+   "kg": 47.0,
+   "sourceName": "LONG DEN m6",
+   "note": null,
+   "createdAt": "2026-11-25T00:00:00"
+  },
+  {
+   "date": "2026-11-25",
+   "productId": 84,
+   "qty": 3.0,
+   "kg": 47.0,
+   "sourceName": "LONG DEN m8",
+   "note": "Long đền 8 có 2 loại (khoá 12 / khoá 13) – chọn đúng loại ở cột Tên hàng",
+   "createdAt": "2026-11-25T00:00:00"
+  },
+  {
+   "date": "2026-11-25",
+   "productId": 76,
+   "qty": 20.0,
+   "kg": 50.0,
+   "sourceName": "NHUNG m12",
+   "note": null,
+   "createdAt": "2026-11-25T00:00:00"
+  },
+  {
+   "date": "2026-11-25",
+   "productId": 80,
+   "qty": 20.0,
+   "kg": 50.0,
+   "sourceName": "NHUNG m20",
+   "note": null,
+   "createdAt": "2026-11-25T00:00:00"
+  },
+  {
+   "date": "2026-11-25",
+   "productId": 53,
+   "qty": 10.0,
+   "kg": 56.0,
+   "sourceName": "BAU m5 xi",
+   "note": null,
+   "createdAt": "2026-11-25T00:00:00"
+  },
+  {
+   "date": "2026-11-25",
+   "productId": 43,
+   "qty": 5.0,
+   "kg": 51.0,
+   "sourceName": "CHUON m5 xi",
+   "note": null,
+   "createdAt": "2026-11-25T00:00:00"
+  },
+  {
+   "date": "2026-11-25",
+   "productId": 44,
+   "qty": 70.0,
+   "kg": 52.5,
+   "sourceName": "CHUON m6 xi",
+   "note": null,
+   "createdAt": "2026-11-25T00:00:00"
+  },
+  {
+   "date": "2026-11-25",
+   "productId": 31,
+   "qty": 3.0,
+   "kg": 56.0,
+   "sourceName": "KEO m4 xi",
+   "note": null,
+   "createdAt": "2026-11-25T00:00:00"
+  },
+  {
+   "date": "2026-11-25",
+   "productId": 35,
+   "qty": 20.0,
+   "kg": 50.0,
+   "sourceName": "KEO m12 xi/m",
+   "note": null,
+   "createdAt": "2026-11-25T00:00:00"
+  },
+  {
+   "date": "2026-11-25",
+   "productId": 11,
+   "qty": 50.0,
+   "kg": 50.0,
+   "sourceName": "TAN m12 xi/d",
+   "note": null,
+   "createdAt": "2026-11-25T00:00:00"
+  },
+  {
+   "date": "2026-12-10",
+   "productId": 32,
+   "qty": 40.0,
+   "kg": 56.0,
+   "sourceName": "KEO m5 xi",
+   "note": null,
+   "createdAt": "2026-12-10T00:00:00"
+  },
+  {
+   "date": "2026-12-10",
+   "productId": 86,
+   "qty": 73.0,
+   "kg": 57.0,
+   "sourceName": "KEO m6 xi/d",
+   "note": null,
+   "createdAt": "2026-12-10T00:00:00"
+  },
+  {
+   "date": "2026-12-10",
+   "productId": 87,
+   "qty": 200.0,
+   "kg": 63.0,
+   "sourceName": "KEO m8 xi/d",
+   "note": null,
+   "createdAt": "2026-12-10T00:00:00"
+  },
+  {
+   "date": "2026-12-10",
+   "productId": 88,
+   "qty": 100.0,
+   "kg": 60.0,
+   "sourceName": "KEO m10 xi/d",
+   "note": null,
+   "createdAt": "2026-12-10T00:00:00"
+  },
+  {
+   "date": "2026-12-10",
+   "productId": 89,
+   "qty": 50.0,
+   "kg": 69.0,
+   "sourceName": "KEO m12 xi/d",
+   "note": null,
+   "createdAt": "2026-12-10T00:00:00"
+  }
+ ],
+ "issues": [
+  {
+   "date": "2026-11-10",
+   "productId": 4,
+   "qty": 6.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-10T00:00:00"
+  },
+  {
+   "date": "2026-11-10",
+   "productId": 11,
+   "qty": 10.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-10T00:00:00"
+  },
+  {
+   "date": "2026-11-10",
+   "productId": 13,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-10T00:00:00"
+  },
+  {
+   "date": "2026-11-10",
+   "productId": 32,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-10T00:00:00"
+  },
+  {
+   "date": "2026-11-10",
+   "productId": 44,
+   "qty": null,
+   "kg": 85.0,
+   "customer": null,
+   "note": "Xuất lẻ theo kg – chưa quy đổi ra bao, không trừ vào tồn (giống file gốc)",
+   "createdAt": "2026-11-10T00:00:00"
+  },
+  {
+   "date": "2026-11-10",
+   "productId": 63,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-10T00:00:00"
+  },
+  {
+   "date": "2026-11-10",
+   "productId": 80,
+   "qty": null,
+   "kg": 105.0,
+   "customer": null,
+   "note": "Xuất lẻ theo kg – chưa quy đổi ra thùng, không trừ vào tồn (giống file gốc)",
+   "createdAt": "2026-11-10T00:00:00"
+  },
+  {
+   "date": "2026-11-11",
+   "productId": 8,
+   "qty": 3.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-11T00:00:00"
+  },
+  {
+   "date": "2026-11-11",
+   "productId": 13,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-11T00:00:00"
+  },
+  {
+   "date": "2026-11-11",
+   "productId": 55,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-11T00:00:00"
+  },
+  {
+   "date": "2026-11-12",
+   "productId": 12,
+   "qty": 9.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-12T00:00:00"
+  },
+  {
+   "date": "2026-11-12",
+   "productId": 13,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-12T00:00:00"
+  },
+  {
+   "date": "2026-11-12",
+   "productId": 22,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-12T00:00:00"
+  },
+  {
+   "date": "2026-11-12",
+   "productId": 26,
+   "qty": 11.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-12T00:00:00"
+  },
+  {
+   "date": "2026-11-12",
+   "productId": 58,
+   "qty": null,
+   "kg": 5.0,
+   "customer": null,
+   "note": "Xuất lẻ theo kg – chưa quy đổi ra bao, không trừ vào tồn (giống file gốc)",
+   "createdAt": "2026-11-12T00:00:00"
+  },
+  {
+   "date": "2026-11-12",
+   "productId": 79,
+   "qty": null,
+   "kg": 25.0,
+   "customer": null,
+   "note": "Xuất lẻ theo kg – chưa quy đổi ra thùng, không trừ vào tồn (giống file gốc)",
+   "createdAt": "2026-11-12T00:00:00"
+  },
+  {
+   "date": "2026-11-13",
+   "productId": 50,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-13T00:00:00"
+  },
+  {
+   "date": "2026-11-13",
+   "productId": 56,
+   "qty": null,
+   "kg": 10.0,
+   "customer": null,
+   "note": "Xuất lẻ theo kg – chưa quy đổi ra bao, không trừ vào tồn (giống file gốc)",
+   "createdAt": "2026-11-13T00:00:00"
+  },
+  {
+   "date": "2026-11-13",
+   "productId": 69,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-13T00:00:00"
+  },
+  {
+   "date": "2026-11-13",
+   "productId": 79,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-13T00:00:00"
+  },
+  {
+   "date": "2026-11-13",
+   "productId": 80,
+   "qty": 9.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-13T00:00:00"
+  },
+  {
+   "date": "2026-11-14",
+   "productId": 2,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-14T00:00:00"
+  },
+  {
+   "date": "2026-11-14",
+   "productId": 6,
+   "qty": 4.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-14T00:00:00"
+  },
+  {
+   "date": "2026-11-14",
+   "productId": 8,
+   "qty": 6.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-14T00:00:00"
+  },
+  {
+   "date": "2026-11-14",
+   "productId": 13,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-14T00:00:00"
+  },
+  {
+   "date": "2026-11-14",
+   "productId": 15,
+   "qty": 4.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-14T00:00:00"
+  },
+  {
+   "date": "2026-11-14",
+   "productId": 82,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-14T00:00:00"
+  },
+  {
+   "date": "2026-11-16",
+   "productId": 4,
+   "qty": 5.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-16T00:00:00"
+  },
+  {
+   "date": "2026-11-16",
+   "productId": 13,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-16T00:00:00"
+  },
+  {
+   "date": "2026-11-16",
+   "productId": 65,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-16T00:00:00"
+  },
+  {
+   "date": "2026-11-17",
+   "productId": 4,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-17T00:00:00"
+  },
+  {
+   "date": "2026-11-17",
+   "productId": 14,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-17T00:00:00"
+  },
+  {
+   "date": "2026-11-17",
+   "productId": 33,
+   "qty": 4.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-17T00:00:00"
+  },
+  {
+   "date": "2026-11-17",
+   "productId": 69,
+   "qty": 3.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-17T00:00:00"
+  },
+  {
+   "date": "2026-11-17",
+   "productId": 76,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-17T00:00:00"
+  },
+  {
+   "date": "2026-11-18",
+   "productId": 2,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-18T00:00:00"
+  },
+  {
+   "date": "2026-11-18",
+   "productId": 4,
+   "qty": 4.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-18T00:00:00"
+  },
+  {
+   "date": "2026-11-18",
+   "productId": 6,
+   "qty": 36.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-18T00:00:00"
+  },
+  {
+   "date": "2026-11-18",
+   "productId": 8,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-18T00:00:00"
+  },
+  {
+   "date": "2026-11-18",
+   "productId": 11,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-18T00:00:00"
+  },
+  {
+   "date": "2026-11-18",
+   "productId": 15,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-18T00:00:00"
+  },
+  {
+   "date": "2026-11-18",
+   "productId": 23,
+   "qty": 7.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-18T00:00:00"
+  },
+  {
+   "date": "2026-11-18",
+   "productId": 50,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-18T00:00:00"
+  },
+  {
+   "date": "2026-11-18",
+   "productId": 63,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-18T00:00:00"
+  },
+  {
+   "date": "2026-11-18",
+   "productId": 69,
+   "qty": 6.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-18T00:00:00"
+  },
+  {
+   "date": "2026-11-18",
+   "productId": 74,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-18T00:00:00"
+  },
+  {
+   "date": "2026-11-19",
+   "productId": 6,
+   "qty": 11.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-19T00:00:00"
+  },
+  {
+   "date": "2026-11-19",
+   "productId": 14,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-19T00:00:00"
+  },
+  {
+   "date": "2026-11-19",
+   "productId": 15,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-19T00:00:00"
+  },
+  {
+   "date": "2026-11-19",
+   "productId": 34,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-19T00:00:00"
+  },
+  {
+   "date": "2026-11-19",
+   "productId": 61,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-19T00:00:00"
+  },
+  {
+   "date": "2026-11-19",
+   "productId": 82,
+   "qty": 6.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-19T00:00:00"
+  },
+  {
+   "date": "2026-11-20",
+   "productId": 6,
+   "qty": 5.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-20T00:00:00"
+  },
+  {
+   "date": "2026-11-21",
+   "productId": 4,
+   "qty": 10.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-21T00:00:00"
+  },
+  {
+   "date": "2026-11-21",
+   "productId": 18,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-21T00:00:00"
+  },
+  {
+   "date": "2026-11-21",
+   "productId": 48,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-21T00:00:00"
+  },
+  {
+   "date": "2026-11-21",
+   "productId": 63,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-21T00:00:00"
+  },
+  {
+   "date": "2026-11-23",
+   "productId": 3,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-23T00:00:00"
+  },
+  {
+   "date": "2026-11-23",
+   "productId": 4,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-23T00:00:00"
+  },
+  {
+   "date": "2026-11-23",
+   "productId": 12,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-23T00:00:00"
+  },
+  {
+   "date": "2026-11-23",
+   "productId": 76,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-23T00:00:00"
+  },
+  {
+   "date": "2026-11-25",
+   "productId": 2,
+   "qty": 4.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-25T00:00:00"
+  },
+  {
+   "date": "2026-11-25",
+   "productId": 4,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-25T00:00:00"
+  },
+  {
+   "date": "2026-11-26",
+   "productId": 4,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-26T00:00:00"
+  },
+  {
+   "date": "2026-11-26",
+   "productId": 8,
+   "qty": 3.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-26T00:00:00"
+  },
+  {
+   "date": "2026-11-26",
+   "productId": 11,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-26T00:00:00"
+  },
+  {
+   "date": "2026-11-26",
+   "productId": 13,
+   "qty": 3.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-26T00:00:00"
+  },
+  {
+   "date": "2026-11-26",
+   "productId": 12,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-26T00:00:00"
+  },
+  {
+   "date": "2026-11-26",
+   "productId": 62,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-26T00:00:00"
+  },
+  {
+   "date": "2026-11-26",
+   "productId": 32,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-26T00:00:00"
+  },
+  {
+   "date": "2026-11-26",
+   "productId": 6,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-26T00:00:00"
+  },
+  {
+   "date": "2026-11-26",
+   "productId": 63,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-26T00:00:00"
+  },
+  {
+   "date": "2026-11-27",
+   "productId": 4,
+   "qty": 5.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-27T00:00:00"
+  },
+  {
+   "date": "2026-11-27",
+   "productId": 6,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-27T00:00:00"
+  },
+  {
+   "date": "2026-11-27",
+   "productId": 8,
+   "qty": 11.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-27T00:00:00"
+  },
+  {
+   "date": "2026-11-27",
+   "productId": 11,
+   "qty": 9.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-27T00:00:00"
+  },
+  {
+   "date": "2026-11-27",
+   "productId": 63,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-27T00:00:00"
+  },
+  {
+   "date": "2026-11-27",
+   "productId": 53,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-27T00:00:00"
+  },
+  {
+   "date": "2026-11-27",
+   "productId": 79,
+   "qty": null,
+   "kg": 75.0,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-27T00:00:00"
+  },
+  {
+   "date": "2026-11-27",
+   "productId": 80,
+   "qty": 5.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-27T00:00:00"
+  },
+  {
+   "date": "2026-11-27",
+   "productId": 68,
+   "qty": 8.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-27T00:00:00"
+  },
+  {
+   "date": "2026-11-27",
+   "productId": 69,
+   "qty": 9.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-27T00:00:00"
+  },
+  {
+   "date": "2026-11-27",
+   "productId": 70,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-27T00:00:00"
+  },
+  {
+   "date": "2026-11-28",
+   "productId": 63,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-28T00:00:00"
+  },
+  {
+   "date": "2026-11-28",
+   "productId": 6,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-28T00:00:00"
+  },
+  {
+   "date": "2026-11-28",
+   "productId": 64,
+   "qty": 7.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-28T00:00:00"
+  },
+  {
+   "date": "2026-11-28",
+   "productId": 78,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-28T00:00:00"
+  },
+  {
+   "date": "2026-11-28",
+   "productId": 44,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-28T00:00:00"
+  },
+  {
+   "date": "2026-11-28",
+   "productId": 26,
+   "qty": 17.0,
+   "kg": null,
+   "customer": null,
+   "note": "Khách Hương - Công Ty Minh Chi",
+   "createdAt": "2026-11-28T00:00:00"
+  },
+  {
+   "date": "2026-11-30",
+   "productId": 79,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-30T00:00:00"
+  },
+  {
+   "date": "2026-11-30",
+   "productId": 80,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-30T00:00:00"
+  },
+  {
+   "date": "2026-11-30",
+   "productId": 81,
+   "qty": 3.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-30T00:00:00"
+  },
+  {
+   "date": "2026-11-30",
+   "productId": 8,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-30T00:00:00"
+  },
+  {
+   "date": "2026-11-30",
+   "productId": 35,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-30T00:00:00"
+  },
+  {
+   "date": "2026-11-30",
+   "productId": 11,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-30T00:00:00"
+  },
+  {
+   "date": "2026-11-30",
+   "productId": 82,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-11-30T00:00:00"
+  },
+  {
+   "date": "2026-12-01",
+   "productId": 11,
+   "qty": 4.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-01T00:00:00"
+  },
+  {
+   "date": "2026-12-01",
+   "productId": 79,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-01T00:00:00"
+  },
+  {
+   "date": "2026-12-01",
+   "productId": 13,
+   "qty": 4.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-01T00:00:00"
+  },
+  {
+   "date": "2026-12-01",
+   "productId": 8,
+   "qty": 6.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-01T00:00:00"
+  },
+  {
+   "date": "2026-12-01",
+   "productId": 69,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-01T00:00:00"
+  },
+  {
+   "date": "2026-12-01",
+   "productId": 78,
+   "qty": 4.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-01T00:00:00"
+  },
+  {
+   "date": "2026-12-01",
+   "productId": 68,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-01T00:00:00"
+  },
+  {
+   "date": "2026-12-01",
+   "productId": 82,
+   "qty": 6.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-01T00:00:00"
+  },
+  {
+   "date": "2026-12-02",
+   "productId": 2,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-02T00:00:00"
+  },
+  {
+   "date": "2026-12-02",
+   "productId": 65,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-02T00:00:00"
+  },
+  {
+   "date": "2026-12-02",
+   "productId": 15,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-02T00:00:00"
+  },
+  {
+   "date": "2026-12-02",
+   "productId": 13,
+   "qty": 5.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-02T00:00:00"
+  },
+  {
+   "date": "2026-12-02",
+   "productId": 70,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-02T00:00:00"
+  },
+  {
+   "date": "2026-12-02",
+   "productId": 85,
+   "qty": null,
+   "kg": 6.8,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-02T00:00:00"
+  },
+  {
+   "date": "2026-12-02",
+   "productId": 78,
+   "qty": 5.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-02T00:00:00"
+  },
+  {
+   "date": "2026-12-02",
+   "productId": 44,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-02T00:00:00"
+  },
+  {
+   "date": "2026-12-03",
+   "productId": 29,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-03T00:00:00"
+  },
+  {
+   "date": "2026-12-03",
+   "productId": 15,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-03T00:00:00"
+  },
+  {
+   "date": "2026-12-03",
+   "productId": 82,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-03T00:00:00"
+  },
+  {
+   "date": "2026-12-04",
+   "productId": 82,
+   "qty": 12.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-04T00:00:00"
+  },
+  {
+   "date": "2026-12-04",
+   "productId": 53,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-04T00:00:00"
+  },
+  {
+   "date": "2026-12-05",
+   "productId": 4,
+   "qty": 21.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-05T00:00:00"
+  },
+  {
+   "date": "2026-12-05",
+   "productId": 6,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-05T00:00:00"
+  },
+  {
+   "date": "2026-12-05",
+   "productId": 8,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-05T00:00:00"
+  },
+  {
+   "date": "2026-12-05",
+   "productId": 11,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-05T00:00:00"
+  },
+  {
+   "date": "2026-12-05",
+   "productId": 63,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-05T00:00:00"
+  },
+  {
+   "date": "2026-12-05",
+   "productId": 34,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-05T00:00:00"
+  },
+  {
+   "date": "2026-12-05",
+   "productId": 7,
+   "qty": 6.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-05T00:00:00"
+  },
+  {
+   "date": "2026-12-05",
+   "productId": 69,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-05T00:00:00"
+  },
+  {
+   "date": "2026-12-03",
+   "productId": 23,
+   "qty": 71.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-03T00:00:00"
+  },
+  {
+   "date": "2026-12-03",
+   "productId": 25,
+   "qty": 69.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-03T00:00:00"
+  },
+  {
+   "date": "2026-12-07",
+   "productId": 63,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-07T00:00:00"
+  },
+  {
+   "date": "2026-12-07",
+   "productId": 44,
+   "qty": 5.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-07T00:00:00"
+  },
+  {
+   "date": "2026-12-07",
+   "productId": 13,
+   "qty": 4.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-07T00:00:00"
+  },
+  {
+   "date": "2026-12-07",
+   "productId": 84,
+   "qty": null,
+   "kg": 140.0,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-07T00:00:00"
+  },
+  {
+   "date": "2026-12-07",
+   "productId": 14,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-07T00:00:00"
+  },
+  {
+   "date": "2026-12-07",
+   "productId": 68,
+   "qty": 5.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-07T00:00:00"
+  },
+  {
+   "date": "2026-12-07",
+   "productId": 69,
+   "qty": 3.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-07T00:00:00"
+  },
+  {
+   "date": "2026-12-07",
+   "productId": 6,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-07T00:00:00"
+  },
+  {
+   "date": "2026-12-07",
+   "productId": 11,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-07T00:00:00"
+  },
+  {
+   "date": "2026-12-07",
+   "productId": 12,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-07T00:00:00"
+  },
+  {
+   "date": "2026-12-07",
+   "productId": 25,
+   "qty": null,
+   "kg": 29.0,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-07T00:00:00"
+  },
+  {
+   "date": "2026-12-07",
+   "productId": 40,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-07T00:00:00"
+  },
+  {
+   "date": "2026-12-08",
+   "productId": 21,
+   "qty": 23.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-08T00:00:00"
+  },
+  {
+   "date": "2026-12-08",
+   "productId": 4,
+   "qty": 5.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-08T00:00:00"
+  },
+  {
+   "date": "2026-12-08",
+   "productId": 82,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-08T00:00:00"
+  },
+  {
+   "date": "2026-12-08",
+   "productId": 74,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-08T00:00:00"
+  },
+  {
+   "date": "2026-12-08",
+   "productId": 68,
+   "qty": 40.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-08T00:00:00"
+  },
+  {
+   "date": "2026-12-09",
+   "productId": 68,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-09T00:00:00"
+  },
+  {
+   "date": "2026-12-09",
+   "productId": 70,
+   "qty": 4.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-09T00:00:00"
+  },
+  {
+   "date": "2026-12-09",
+   "productId": 69,
+   "qty": 3.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-09T00:00:00"
+  },
+  {
+   "date": "2026-12-09",
+   "productId": 4,
+   "qty": 6.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-09T00:00:00"
+  },
+  {
+   "date": "2026-12-09",
+   "productId": 2,
+   "qty": 6.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-09T00:00:00"
+  },
+  {
+   "date": "2026-12-09",
+   "productId": 63,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-09T00:00:00"
+  },
+  {
+   "date": "2026-12-09",
+   "productId": 13,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-09T00:00:00"
+  },
+  {
+   "date": "2026-12-09",
+   "productId": 6,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-09T00:00:00"
+  },
+  {
+   "date": "2026-12-09",
+   "productId": 8,
+   "qty": 5.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-09T00:00:00"
+  },
+  {
+   "date": "2026-12-09",
+   "productId": 48,
+   "qty": 3.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-09T00:00:00"
+  },
+  {
+   "date": "2026-12-10",
+   "productId": 11,
+   "qty": 12.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-10T00:00:00"
+  },
+  {
+   "date": "2026-12-10",
+   "productId": 8,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-10T00:00:00"
+  },
+  {
+   "date": "2026-12-10",
+   "productId": 14,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-10T00:00:00"
+  },
+  {
+   "date": "2026-12-10",
+   "productId": 70,
+   "qty": 16.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-10T00:00:00"
+  },
+  {
+   "date": "2026-12-10",
+   "productId": 56,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-10T00:00:00"
+  },
+  {
+   "date": "2026-12-10",
+   "productId": 87,
+   "qty": 200.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-10T00:00:00"
+  },
+  {
+   "date": "2026-12-11",
+   "productId": 68,
+   "qty": 3.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-11T00:00:00"
+  },
+  {
+   "date": "2026-12-11",
+   "productId": 13,
+   "qty": 4.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-11T00:00:00"
+  },
+  {
+   "date": "2026-12-11",
+   "productId": 15,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-11T00:00:00"
+  },
+  {
+   "date": "2026-12-11",
+   "productId": 8,
+   "qty": 100.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-11T00:00:00"
+  },
+  {
+   "date": "2026-12-11",
+   "productId": 6,
+   "qty": 120.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-11T00:00:00"
+  },
+  {
+   "date": "2026-12-11",
+   "productId": 88,
+   "qty": 20.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-11T00:00:00"
+  },
+  {
+   "date": "2026-12-11",
+   "productId": 89,
+   "qty": 20.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-11T00:00:00"
+  },
+  {
+   "date": "2026-12-12",
+   "productId": 3,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-12T00:00:00"
+  },
+  {
+   "date": "2026-12-12",
+   "productId": 4,
+   "qty": 37.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-12T00:00:00"
+  },
+  {
+   "date": "2026-12-12",
+   "productId": 6,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-12T00:00:00"
+  },
+  {
+   "date": "2026-12-12",
+   "productId": 14,
+   "qty": 20.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-12T00:00:00"
+  },
+  {
+   "date": "2026-12-12",
+   "productId": 15,
+   "qty": 20.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-12T00:00:00"
+  },
+  {
+   "date": "2026-12-12",
+   "productId": 2,
+   "qty": 10.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-12T00:00:00"
+  },
+  {
+   "date": "2026-12-12",
+   "productId": 63,
+   "qty": 2.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-12T00:00:00"
+  },
+  {
+   "date": "2026-12-12",
+   "productId": 76,
+   "qty": 1.0,
+   "kg": null,
+   "customer": null,
+   "note": null,
+   "createdAt": "2026-12-12T00:00:00"
+  }
+ ]
+}
