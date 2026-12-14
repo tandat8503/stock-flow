@@ -14,18 +14,18 @@ export default function ReportPage() {
   const rows = useMemo(() => {
     if (!products || !mv) return undefined
     const n = normalize(q.trim())
-    return computeReport(products, mv.receipts, mv.issues, from, to).filter(
+    return computeReport(products, mv.receipts, mv.issues, from, to, mv.adjustments).filter(
       (r) =>
-        (!onlyActive || r.inQty || r.outQty) &&
+        (!onlyActive || r.inQty || r.outQty || r.adjQty) &&
         (!n || normalize(`${r.product.name} ${r.product.group}`).includes(n)),
     )
   }, [products, mv, from, to, q, onlyActive])
 
   const exportCsv = () => {
     if (!rows) return
-    const head = ['STT', 'Tên hàng', 'Nhóm', 'ĐVT', 'Tồn đầu kỳ', 'Nhập trong kỳ', 'Xuất trong kỳ', 'Tồn cuối kỳ']
+    const head = ['STT', 'Tên hàng', 'Nhóm', 'ĐVT', 'Tồn đầu kỳ', 'Nhập trong kỳ', 'Xuất trong kỳ', 'Điều chỉnh', 'Tồn cuối kỳ']
     const lines = rows.map((r, i) =>
-      [i + 1, r.product.name, r.product.group, r.product.unit, fmtQty(r.opening), fmtQty(r.inQty), fmtQty(r.outQty), fmtQty(r.closing)]
+      [i + 1, r.product.name, r.product.group, r.product.unit, fmtQty(r.opening), fmtQty(r.inQty), fmtQty(r.outQty), fmtQty(r.adjQty), fmtQty(r.closing)]
         .map((c) => `"${String(c).replace(/"/g, '""')}"`)
         .join(','),
     )
@@ -72,6 +72,7 @@ export default function ReportPage() {
                 <th className="num">Đầu kỳ</th>
                 <th className="num">Nhập</th>
                 <th className="num">Xuất</th>
+                <th className="num">Điều chỉnh</th>
                 <th className="num">Cuối kỳ</th>
               </tr>
             </thead>
@@ -84,6 +85,7 @@ export default function ReportPage() {
                   <td className="num">{fmtQty(r.opening)}</td>
                   <td className="num pos">{r.inQty ? fmtQty(r.inQty) : '–'}</td>
                   <td className="num neg">{r.outQty ? fmtQty(r.outQty) : '–'}</td>
+                  <td className="num">{r.adjQty ? (r.adjQty > 0 ? '+' : '') + fmtQty(r.adjQty) : '–'}</td>
                   <td className="num strong">{fmtQty(r.closing)}</td>
                 </tr>
               ))}

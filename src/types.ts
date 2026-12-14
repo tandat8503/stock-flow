@@ -33,12 +33,26 @@ export interface Issue extends Movement {
 
 export type MovementKind = 'receipt' | 'issue'
 
+/** Cập nhật tồn thủ công (khách trả hàng, kiểm kho đếm thiếu/dư…) — lưu lại lý do */
+export interface Adjustment {
+  id?: number
+  date: string // YYYY-MM-DD
+  productId: number
+  delta: number // + tăng tồn, − giảm tồn
+  beforeQty: number // tồn app đang tính lúc cập nhật
+  afterQty: number // tồn sau cập nhật
+  reason: string // Khách trả hàng / Kiểm kho đếm thiếu / …
+  note: string | null
+  createdAt: string
+}
+
 export type StockStatus = 'ok' | 'low' | 'out'
 
 export interface StockRow {
   product: Product
   totalIn: number
   totalOut: number
+  totalAdj: number // tổng điều chỉnh (cập nhật tồn)
   current: number
   status: StockStatus
 }
@@ -48,6 +62,7 @@ export interface ReportRow {
   opening: number
   inQty: number
   outQty: number
+  adjQty: number
   closing: number
 }
 

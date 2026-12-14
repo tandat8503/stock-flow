@@ -3,6 +3,7 @@ import { deleteMovement, saveMovement, useMovements, useProducts, useStock } fro
 import { fmtDate, fmtKg, fmtQty, monthRange, normalize, parseQty, todayISO } from '../lib/format'
 import { validateMovement } from '../lib/stock'
 import { Empty, Modal, ProductPicker, SearchBox } from '../components/ui'
+import QuickEntry from '../components/QuickEntry'
 import type { Issue, MovementKind, Product, Receipt } from '../types'
 
 type Row = Receipt & Issue
@@ -20,6 +21,9 @@ export default function MovementsPage({ kind }: { kind: MovementKind }) {
   const rows = useMovements(kind, from, to) as Row[] | undefined
   const products = useProducts(true)
   const pMap = useMemo(() => new Map((products ?? []).map((p) => [p.id!, p])), [products])
+  const stock = useStock()
+  const stockById = useMemo(() => new Map((stock ?? []).map((s) => [s.product.id!, s.current])), [stock])
+  const activeProducts = useMemo(() => (products ?? []).filter((p) => p.active), [products])
 
   const filtered = useMemo(() => {
     const n = normalize(q.trim())
@@ -40,6 +44,12 @@ export default function MovementsPage({ kind }: { kind: MovementKind }) {
 
   return (
     <>
+      {products && stock && (
+        <div className="desktop-only">
+          <QuickEntry kind={kind} products={activeProducts} stockById={stockById} />
+        </div>
+      )}
+
       <div className="toolbar">
         <label className="field inline">
           <span>Từ</span>
@@ -50,9 +60,7 @@ export default function MovementsPage({ kind }: { kind: MovementKind }) {
           <input type="date" value={to} onChange={(e) => setRange([from, e.target.value])} />
         </label>
         <SearchBox value={q} onChange={setQ} placeholder="Tìm hàng, khách, ghi chú…" />
-        <button className="btn primary desktop-only" onClick={() => setEditing({ date: todayISO() })}>
-          + {t.add}
-        </button>
+
       </div>
 
       <p className="summary">
@@ -64,7 +72,43 @@ export default function MovementsPage({ kind }: { kind: MovementKind }) {
       ) : byDate.length === 0 ? (
         <Empty>Chưa có phiếu trong khoảng ngày này.</Empty>
       ) : (
-        byDate.map(([date, list]) => (
+        <>
+          <div className="table-wrap desktop-only">
+            <table className="mv-table">
+              <thead>
+                <tr>
+                  <th>Ngày</th>
+                  <th>Tên hàng</th>
+                  <th>Nhóm</th>
+                  <th>ĐVT</th>
+                  <th className="num">Số lượng</th>
+                  <th className="num">Khối lượng</th>
+                  <th>{t.party}</th>
+                  <th>Ghi chú</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filtered.map((r, i) => {
+                  const p = pMap.get(r.productId)
+                  const newDay = i === 0 || filtered[i - 1].date !== r.date
+                  return (
+                    <tr key={r.id} className={`tap ${newDay ? 'day-start' : ''}`} onClick={() => setEditing(r)} title="Bấm để sửa / xoá">
+                      <td className="muted">{newDay ? fmtDate(r.date) : ''}</td>
+                      <td className="strong">{p?.name ?? '(đã xoá)'}</td>
+                      <td>{p?.group}</td>
+                      <td>{p?.unit}</td>
+                      <td className={`num strong ${kind === 'receipt' ? 'pos' : 'neg'}`}>{r.qty != null ? fmtQty(r.qty) : '–'}</td>
+                      <td className="num">{fmtKg(r.kg)}</td>
+                      <td>{r[t.partyKey]}</td>
+                      <td className="muted">{r.note}{r.qty == null && r.kg != null ? ' (chỉ kg – không tính tồn)' : ''}</td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
+          <div className="mobile-only">
+            {byDate.map(([date, list]) => (
           <section key={date} className="day">
             <h3>{fmtDate(date)} <small>{list.length} dòng</small></h3>
             <ul className="cards">
@@ -91,7 +135,9 @@ export default function MovementsPage({ kind }: { kind: MovementKind }) {
               })}
             </ul>
           </section>
-        ))
+        ))}
+          </div>
+        </>
       )}
 
       <button className="fab mobile-only" onClick={() => setEditing({ date: todayISO() })} aria-label={t.add}>

@@ -4,7 +4,7 @@
  */
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../db'
-import type { Issue, MovementKind, Order, Product, Receipt } from '../types'
+import type { Adjustment, Issue, MovementKind, Order, Product, Receipt } from '../types'
 import { computeStock } from './stock'
 
 const table = (kind: MovementKind) => (kind === 'receipt' ? db.receipts : db.issues)
@@ -20,19 +20,20 @@ export function useProducts(includeInactive = false) {
 
 export function useAllMovements() {
   return useLiveQuery(async () => {
-    const [receipts, issues] = await Promise.all([db.receipts.toArray(), db.issues.toArray()])
-    return { receipts, issues }
+    const [receipts, issues, adjustments] = await Promise.all([db.receipts.toArray(), db.issues.toArray(), db.adjustments.toArray()])
+    return { receipts, issues, adjustments }
   })
 }
 
 export function useStock() {
   return useLiveQuery(async () => {
-    const [products, receipts, issues] = await Promise.all([
+    const [products, receipts, issues, adjustments] = await Promise.all([
       db.products.orderBy('sortOrder').toArray(),
       db.receipts.toArray(),
       db.issues.toArray(),
+      db.adjustments.toArray(),
     ])
-    return computeStock(products.filter((p) => p.active), receipts, issues)
+    return computeStock(products.filter((p) => p.active), receipts, issues, adjustments)
   })
 }
 
@@ -119,4 +120,24 @@ export async function deleteOrder(id: number) {
     await db.issues.bulkDelete(ids)
     await db.orders.delete(id)
   })
+}
+
+// ---- Cập nhật tồn (điều chỉnh) ----
+
+/** Lịch sử cập nhật tồn, mới nhất trước. productId: chỉ lấy của 1 mặt hàng. */
+export function useAdjustments(productId?: number | null, limit = 100) {
+  return useLiveQuery(async () => {
+    const rows = productId
+      ? await db.adjustments.where('productId').equals(productId).toArray()
+      : await db.adjustments.toArray()
+    return rows.sort((a, b) => b.date.localeCompare(a.date) || (b.id ?? 0) - (a.id ?? 0)).slice(0, limit)
+  }, [productId, limit])
+}
+
+export async function saveAdjustment(a: Adjustment) {
+  return db.adjustments.add({ ...a, createdAt: new Date().toISOString() })
+}
+
+export async function deleteAdjustment(id: number) {
+  await db.adjustments.delete(id)
 }

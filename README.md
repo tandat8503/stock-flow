@@ -24,6 +24,7 @@ src/
   lib/repo.ts         Lớp truy cập dữ liệu (hooks đọc + hàm ghi) — thay bằng API backend tại đây
   lib/format.ts       Hiển thị phân số (4 1/2), số kiểu VN, ngày dd/mm/yyyy, tìm không dấu
   components/ui.tsx   Modal, ô chọn hàng có tìm kiếm, badge…
+  components/QuickEntry.tsx  Bảng nhập nhanh kiểu Excel cho Nhập/Xuất kho (máy tính) — phím tắt ghi ở đầu file
   lib/invoice.ts      Mẫu tin nhắn Lên đơn (khách hàng / kho / kế toán) — sửa mẫu tại đây
   pages/              Tồn kho · Nhập kho · Xuất kho · Lên đơn · Báo cáo NXT · Mặt hàng · Cài đặt
 scripts/parse_sheet.py  Chuyển bản xuất Google Sheet → src/data/seed.json (kèm đối chiếu tồn)
@@ -38,6 +39,10 @@ scripts/parse_sheet.py  Chuyển bản xuất Google Sheet → src/data/seed.jso
 - **Lên đơn → Lưu đơn & trừ kho:** dòng có Kho xuất = Quận 6 (gõ "q6", "quan 6" cũng được) tự tạo dòng Xuất kho và trừ tồn;
   kho khác (Quận 8…) chỉ ghi chú trong đơn. Danh sách kho được trừ: `DEDUCT_WAREHOUSES` trong `lib/invoice.ts`.
   Xoá đơn ở mục "Đơn đã lưu" sẽ xoá luôn các dòng xuất đã tạo (hoàn lại tồn).
+
+- **Cập nhật tồn** (trang Tồn kho): nhập số đếm thực tế hoặc cộng/trừ, chọn lý do (khách trả, kiểm kho đếm thiếu/dư…).
+  Mỗi lần là 1 dòng điều chỉnh riêng (bảng `adjustments`), không sửa phiếu cũ; xoá được để hoàn tác.
+  Tồn = Đầu kỳ + Nhập − Xuất + Điều chỉnh. Danh sách lý do: `ADJUST_REASONS` trong `lib/stock.ts`.
 
 ## Chỗ để bổ sung logic
 
