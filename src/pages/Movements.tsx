@@ -4,6 +4,7 @@ import { fmtDate, fmtKg, fmtQty, monthRange, normalize, parseQty, todayISO } fro
 import { validateMovement } from '../lib/stock'
 import { Empty, Modal, ProductPicker, SearchBox } from '../components/ui'
 import QuickEntry from '../components/QuickEntry'
+import MobileEntry from '../components/MobileEntry'
 import type { Issue, MovementKind, Product, Receipt } from '../types'
 
 type Row = Receipt & Issue
@@ -18,6 +19,7 @@ export default function MovementsPage({ kind }: { kind: MovementKind }) {
   const [[from, to], setRange] = useState(() => monthRange())
   const [q, setQ] = useState('')
   const [editing, setEditing] = useState<Partial<Row> | null>(null)
+  const [mobileEntry, setMobileEntry] = useState(false)
   const rows = useMovements(kind, from, to) as Row[] | undefined
   const products = useProducts(true)
   const pMap = useMemo(() => new Map((products ?? []).map((p) => [p.id!, p])), [products])
@@ -140,9 +142,13 @@ export default function MovementsPage({ kind }: { kind: MovementKind }) {
         </>
       )}
 
-      <button className="fab mobile-only" onClick={() => setEditing({ date: todayISO() })} aria-label={t.add}>
-        +
+      <button className="fab mobile-only fab-wide" onClick={() => setMobileEntry(true)} aria-label={t.add}>
+        + {kind === 'issue' ? 'Xuất hàng' : 'Nhập hàng'}
       </button>
+
+      {mobileEntry && products && stock && (
+        <MobileEntry kind={kind} products={activeProducts} stockById={stockById} onClose={() => setMobileEntry(false)} />
+      )}
 
       {editing && products && (
         <MovementForm kind={kind} initial={editing} products={products} onClose={() => setEditing(null)} />
