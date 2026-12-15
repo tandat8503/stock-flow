@@ -307,3 +307,70 @@ table.grid { border-collapse: collapse; table-layout: fixed; width: max-content;
   .seg button { flex: 1; padding: 8px 6px; font-size: 13px; }
   .adj-now strong { font-size: 20px; }
 }
+
+/* ---------- Lên đơn: dạng dòng như Excel ---------- */
+.invoice { grid-template-columns: minmax(0, 1.9fr) minmax(290px, 1fr); }
+.order-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 10px 12px; }
+.customer-input { flex: 1 1 220px; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; font-size: 17px !important; font-weight: 600; }
+.customer-input:focus, .ol-row input:focus, .ol-row select:focus { outline: 2px solid var(--brand-2); outline-offset: -1px; }
+.order-opts { display: flex; gap: 8px; align-items: center; }
+.order-opts select { border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: var(--surface); font-size: 14px; }
+.order-table { padding: 0; overflow: hidden; }
+.ol-row {
+  display: grid; align-items: center; gap: 6px; padding: 5px 10px;
+  grid-template-columns: 20px minmax(140px, 1fr) 62px 50px 80px 72px 78px 92px 22px;
+}
+.ol-header { background: #f3f5f8; border-bottom: 1px solid var(--line); font-size: 12px; color: #475260; font-weight: 600; padding-top: 7px; padding-bottom: 7px; }
+.ol-header .r, .c-res { text-align: right; }
+.ol-item { border-bottom: 1px solid var(--line); }
+.ol-item .tag { margin: 0 10px 6px 38px; }
+.ol-idx { color: var(--muted); font-size: 12px; text-align: center; }
+.ol-row .c { display: block; min-width: 0; }
+.ol-row .cap { display: none; }
+.ol-row input, .ol-row select { width: 100%; border: 1px solid transparent; border-radius: 6px; padding: 7px 6px; background: #f6f8fb; font-size: 15px; }
+.ol-row input:hover, .ol-row select:hover { border-color: var(--line); }
+.c-kg input, .c-qty input, .c-price input { text-align: right; font-variant-numeric: tabular-nums; }
+.c-name input { font-weight: 600; }
+.c-qty input { font-weight: 700; }
+.wh-toggle { display: flex; background: #e7eaef; border-radius: 7px; padding: 2px; gap: 2px; }
+.wh-toggle button { flex: 1; border: 0; background: transparent; border-radius: 5px; padding: 6px 0; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; }
+.wh-toggle button.on { background: #fff; color: var(--brand); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.wh-toggle button.on.deduct { background: var(--brand); color: #fff; }
+.c-res strong { display: block; font-size: 14px; color: var(--pos); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.c-res small { display: block; font-size: 11px; color: var(--muted); white-space: nowrap; }
+.ol-foot { display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: #fafbfc; }
+.ol-total { font-size: 14px; color: var(--muted); text-align: right; }
+.ol-total b { color: var(--text); font-variant-numeric: tabular-nums; }
+.order-actions { display: flex; gap: 8px; }
+.order-actions .btn.primary { padding: 12px; font-size: 15px; }
+.kbd-hint { margin: 0; }
+.msg pre { max-height: 260px; overflow: auto; }
+
+@media (max-width: 1180px) {
+  .invoice { grid-template-columns: 1fr; }
+  .invoice-out { position: static; }
+}
+@media (max-width: 760px) {
+  .ol-header { display: none; }
+  .ol-row {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-areas:
+      "name name name x"
+      "kg qty unit wh"
+      "price price res res";
+    padding: 8px 10px; gap: 6px 8px;
+  }
+  .ol-idx { display: none; }
+  .c-name { grid-area: name; } .c-kg { grid-area: kg; } .c-qty { grid-area: qty; } .c-unit { grid-area: unit; }
+  .c-wh { grid-area: wh; } .c-price { grid-area: price; } .c-res { grid-area: res; align-self: end; padding-bottom: 6px; } .c-x { grid-area: x; justify-self: end; }
+  .ol-row .cap { display: block; font-size: 11px; color: var(--muted); margin: 0 0 2px 2px; }
+  .ol-row input, .ol-row select { font-size: 16px; padding: 8px 7px; }
+  .wh-toggle button { padding: 8px 0; }
+  .ol-item .tag { margin: 0 10px 8px; }
+  .order-head { flex-direction: column; align-items: stretch; }
+  .order-opts select { flex: 1; min-width: 0; }
+}
+@media (max-width: 760px) {
+  .ol-foot { flex-wrap: wrap; }
+  .ol-total { flex-basis: 100%; order: -1; padding: 4px 2px; }
+}

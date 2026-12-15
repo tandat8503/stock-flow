@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { deleteOrder, saveOrderAndDeduct, useOrders, useProducts, useStock } from '../lib/repo'
-import { fmtDate, fmtQty, parseQty, todayISO } from '../lib/format'
+import { fmtDate, fmtQty, normalize, parseQty, todayISO } from '../lib/format'
 import { Modal, ProductPicker } from '../components/ui'
 import type { Order, Product } from '../types'
 import {
@@ -55,7 +56,7 @@ const parsePrice = (s: string) => {
 const toLine = (f: FormLine): OrderLine => ({
   id: f.id,
   name: f.name,
-  shortName: f.shortName,
+  shortName: "", // bỏ ô Tên gửi kho: kho nhận đúng tên hàng
   kgPerUnit: parseQty(f.kg),
   qty: parseQty(f.qty),
   unit: f.unit.trim() || 'thùng',
@@ -93,13 +94,29 @@ async function copyText(text: string): Promise<boolean> {
   }
 }
 
+/** Nhớ kg/thùng, ĐVT, giá, kho của từng mặt hàng đã từng lên đơn → lần sau gõ tên là tự điền. */
+const MEMORY_KEY = 'stock-flow.item-memory'
+type ItemMemory = Record<string, { name: string; kg: string; unit: string; price: string; warehouse: string }>
+const memKey = (name: string) => normalize(name.trim())
+function loadMemory(): ItemMemory {
+  try {
+    return JSON.parse(localStorage.getItem(MEMORY_KEY) ?? '{}') as ItemMemory
+  } catch {
+    return {}
+  }
+}
+const shortWh = (w: string) => w.replace(/^Quận\s*/i, 'Q')
+const UNITS = ['thùng', 'bao', 'hộp', 'cuộn', 'kg']
+
 export default function InvoicePage() {
   const products = useProducts()
   const [form, setForm] = useState<FormState>(loadForm)
+  const [memory, setMemory] = useState<ItemMemory>(loadMemory)
   const [copied, setCopied] = useState<string | null>(null)
   const [confirming, setConfirming] = useState(false)
   const stock = useStock()
   const stockOf = (id?: number | null) => stock?.find((r) => r.product.id === id)?.current
+  const tableRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     try {
@@ -108,6 +125,31 @@ export default function InvoicePage() {
       /* bỏ qua */
     }
   }, [form])
+
+  // Ghi nhớ thông số từng mặt hàng (chỉ dòng đã có tên + kg)
+  useEffect(() => {
+    const next = { ...memory }
+    let changed = false
+    for (const l of form.lines) {
+      if (!l.name.trim() || !l.kg.trim()) continue
+      const k = memKey(l.name)
+      const v = { name: l.name.trim(), kg: l.kg, unit: l.unit, price: l.price, warehouse: l.warehouse }
+      const old = next[k]
+      if (!old || old.kg !== v.kg || old.unit !== v.unit || old.price !== v.price || old.warehouse !== v.warehouse || old.name !== v.name) {
+        next[k] = v
+        changed = true
+      }
+    }
+    if (changed) {
+      setMemory(next)
+      try {
+        localStorage.setItem(MEMORY_KEY, JSON.stringify(next))
+      } catch {
+        /* bỏ qua */
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [form.lines])
 
   const order: OrderDraft = useMemo(() => ({ ...form, lines: form.lines.map(toLine) }), [form])
   const sum = useMemo(() => totals(order.lines), [order])
@@ -120,29 +162,68 @@ export default function InvoicePage() {
     [order],
   )
 
-  const warehouses = useMemo(
-    () => [...new Set([...DEFAULT_WAREHOUSES, ...form.lines.map((l) => l.warehouse.trim()).filter(Boolean)])],
-    [form.lines],
-  )
+  // Gợi ý tên: hàng đã từng lên đơn trước, rồi tới danh mục kho
+  const nameOptions = useMemo(() => {
+    const seen = new Set<string>()
+    const out: string[] = []
+    for (const n of [...Object.values(memory).map((m) => m.name), ...(products ?? []).map((p) => p.name)]) {
+      const k = memKey(n)
+      if (!seen.has(k)) {
+        seen.add(k)
+        out.push(n)
+      }
+    }
+    return out
+  }, [memory, products])
 
   const setLine = (id: string, patch: Partial<FormLine>) =>
     setForm((f) => ({ ...f, lines: f.lines.map((l) => (l.id === id ? { ...l, ...patch } : l)) }))
 
-  const onName = (l: FormLine, name: string) => {
-    const p = products?.find((x) => x.name.toLowerCase() === name.trim().toLowerCase())
-    setLine(l.id, {
-      name,
-      ...(p && !l.kg && p.kgPerUnit != null ? { kg: kgText(p.kgPerUnit) } : {}),
-      ...(p ? { unit: p.unit } : {}),
+  /** Gõ xong tên (Enter / rời ô): tự điền kg, ĐVT, giá, kho từ lần lên đơn trước hoặc từ danh mục. */
+  const commitName = (id: string) => {
+    const l = form.lines.find((x) => x.id === id)
+    if (!l || !l.name.trim()) return
+    const name = l.name
+    const p = products?.find((x) => normalize(x.name) === memKey(name))
+    const m = memory[memKey(name)]
+    flushSync(() => setLine(l.id, {
+      name: m?.name ?? p?.name ?? name.trim(),
+      ...(m
+        ? { kg: l.kg || m.kg, unit: m.unit || l.unit, price: l.price || m.price, warehouse: m.warehouse || l.warehouse }
+        : p
+          ? { kg: l.kg || (p.kgPerUnit != null ? kgText(p.kgPerUnit) : ''), unit: p.unit }
+          : {}),
       productId: p?.id ?? (l.productId && products?.find((x) => x.id === l.productId)?.name === name ? l.productId : null),
-    })
+    }))
   }
 
-  const addLine = () =>
-    setForm((f) => {
-      const last = f.lines[f.lines.length - 1]
-      return { ...f, lines: [...f.lines, { ...toForm(newLine()), unit: last?.unit ?? 'thùng', warehouse: last?.warehouse ?? '' }] }
-    })
+  const addLine = (focusNew = false) => {
+    flushSync(() =>
+      setForm((f) => {
+        const last = f.lines[f.lines.length - 1]
+        return { ...f, lines: [...f.lines, { ...toForm(newLine()), unit: last?.unit ?? 'thùng', warehouse: last?.warehouse ?? '' }] }
+      }),
+    )
+    if (focusNew) {
+      const names = tableRef.current?.querySelectorAll<HTMLInputElement>('input[data-col="name"]')
+      names?.[names.length - 1]?.focus()
+    }
+  }
+
+  /** Enter: sang ô kế trong dòng; ô cuối → dòng dưới (tạo mới nếu chưa có). */
+  const onCellKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key !== 'Enter') return
+    e.preventDefault()
+    if (e.currentTarget.dataset.col === 'name') commitName(e.currentTarget.dataset.line!)
+    const cells = [...(tableRef.current?.querySelectorAll<HTMLInputElement>('input[data-cell]') ?? [])]
+    const i = cells.indexOf(e.currentTarget)
+    if (i < 0) return
+    if (i === cells.length - 1) addLine(true)
+    else {
+      cells[i + 1].focus()
+      cells[i + 1].select()
+    }
+  }
 
   const removeLine = (id: string) =>
     setForm((f) => ({ ...f, lines: f.lines.length > 1 ? f.lines.filter((l) => l.id !== id) : [toForm(newLine())] }))
@@ -157,122 +238,157 @@ export default function InvoicePage() {
   }
 
   const share = (text: string) => navigator.share?.({ text }).catch(() => {})
+  const hasLines = form.lines.some((l) => l.name.trim())
 
   return (
     <div className="invoice">
       <section className="invoice-form">
-        <div className="card">
-          <label className="field">
-            <span>Tên khách hàng</span>
-            <input value={form.customer} onChange={(e) => setForm({ ...form, customer: e.target.value })} placeholder="vd: Thanh Nghị" />
-          </label>
-          <div className="row gap">
-            <label className="field grow">
-              <span>Thuế (gửi kế toán)</span>
-              <select value={form.taxNote} onChange={(e) => setForm({ ...form, taxNote: e.target.value })}>
-                <option>Chưa thuế</option>
-                <option>Có thuế</option>
-                <option value="">(Không ghi)</option>
-              </select>
-            </label>
-            <label className="field grow">
-              <span>Kg gửi kế toán</span>
-              <select
-                value={form.accountingKg}
-                onChange={(e) => setForm({ ...form, accountingKg: e.target.value as FormState['accountingKg'] })}
-              >
-                <option value="total">Tổng kg của dòng</option>
-                <option value="perUnit">Kg của 1 thùng/bao</option>
-              </select>
-            </label>
-            <label className="check field-check">
+        <div className="card order-head">
+          <input
+            className="customer-input"
+            value={form.customer}
+            onChange={(e) => setForm({ ...form, customer: e.target.value })}
+            placeholder="Tên khách hàng…"
+            aria-label="Tên khách hàng"
+          />
+          <div className="order-opts">
+            <select value={form.taxNote} onChange={(e) => setForm({ ...form, taxNote: e.target.value })} aria-label="Thuế">
+              <option>Chưa thuế</option>
+              <option>Có thuế</option>
+              <option value="">Không ghi thuế</option>
+            </select>
+            <select
+              value={form.accountingKg}
+              onChange={(e) => setForm({ ...form, accountingKg: e.target.value as FormState['accountingKg'] })}
+              aria-label="Kg gửi kế toán"
+              title="Kg ghi trong tin gửi kế toán"
+            >
+              <option value="total">KT: tổng kg</option>
+              <option value="perUnit">KT: kg/thùng</option>
+            </select>
+            <label className="check">
               <input type="checkbox" checked={form.draft} onChange={(e) => setForm({ ...form, draft: e.target.checked })} />
-              Ghi "Nháp"
+              Nháp
             </label>
           </div>
         </div>
 
-        <datalist id="inv-products">{products?.map((p) => <option key={p.id} value={p.name} />)}</datalist>
-        <datalist id="inv-warehouses">{warehouses.map((w) => <option key={w} value={w} />)}</datalist>
-        <datalist id="inv-units"><option value="thùng" /><option value="bao" /><option value="hộp" /></datalist>
+        <datalist id="inv-products">{nameOptions.map((n) => <option key={n} value={n} />)}</datalist>
 
-        {form.lines.map((l, i) => {
-          const line = toLine(l)
-          const kg = lineKg(line)
-          return (
-            <div key={l.id} className="card line-card">
-              <div className="line-head">
-                <strong>Dòng {i + 1}</strong>
-                <span className="line-result">
-                  {kg != null ? `= ${kgText(kg)} kg` : ''}
-                  {kg != null && line.price != null ? ` · ${moneyText(kg * line.price)}đ` : ''}
-                </span>
-                <button className="icon-btn sm" onClick={() => removeLine(l.id)} aria-label="Xoá dòng">✕</button>
-              </div>
-              {l.name.trim() && <DeductTag saved={!!form.savedOrderId} line={l} product={products?.find((p) => p.id === l.productId)} current={stockOf(l.productId)} />}
-              <div className="line-grid">
-                <label className="field span2">
-                  <span>Tên hàng</span>
-                  <input list="inv-products" value={l.name} onChange={(e) => onName(l, e.target.value)} placeholder="vd: Bulong 8.8 16x40" />
-                </label>
-                <label className="field span2">
-                  <span>Tên gửi kho <small>(tuỳ chọn)</small></span>
-                  <input value={l.shortName} onChange={(e) => setLine(l.id, { shortName: e.target.value })} placeholder={l.name ? `trống = "${l.name}"` : "vd: BL 16x40"} />
-                </label>
-                <label className="field">
-                  <span>Kg / 1 {l.unit || 'thùng'}</span>
-                  <input inputMode="decimal" value={l.kg} onChange={(e) => setLine(l.id, { kg: e.target.value })} placeholder="34,2" />
-                </label>
-                <label className="field">
-                  <span>Số lượng</span>
-                  <input inputMode="decimal" value={l.qty} onChange={(e) => setLine(l.id, { qty: e.target.value })} placeholder="23" />
-                </label>
-                <label className="field">
-                  <span>ĐVT</span>
-                  <input list="inv-units" value={l.unit} onChange={(e) => setLine(l.id, { unit: e.target.value })} />
-                </label>
-                <label className="field">
-                  <span>Kho xuất</span>
-                  <input list="inv-warehouses" value={l.warehouse} onChange={(e) => setLine(l.id, { warehouse: e.target.value })} placeholder="Quận 8" />
-                </label>
-                <label className="field span2">
-                  <span>Giá (đ/kg) — chỉ gửi kế toán</span>
-                  <input
-                    inputMode="numeric"
-                    value={l.price}
-                    onChange={(e) => {
-                      const n = parsePrice(e.target.value)
-                      setLine(l.id, { price: n == null ? '' : moneyText(n) })
-                    }}
-                    placeholder="26.000"
-                  />
-                </label>
-              </div>
-            </div>
-          )
-        })}
-
-        <div className="row gap">
-          <button className="btn primary" onClick={addLine}>+ Thêm dòng hàng</button>
-          <span className="grow" />
-          <button className="btn danger ghost" onClick={reset}>Đơn mới</button>
-        </div>
-
-        {form.savedOrderId ? (
-          <div className="saved-note">
-            ✓ Đã lưu đơn #{form.savedOrderId} và trừ kho Quận 6. Bấm <strong>Đơn mới</strong> để lên đơn khác.
+        <div className="card order-table" ref={tableRef}>
+          <div className="ol-row ol-header">
+            <span>#</span>
+            <span>Tên hàng</span>
+            <span className="r">Kg/thùng</span>
+            <span className="r">SL</span>
+            <span>ĐVT</span>
+            <span>Kho</span>
+            <span className="r">Giá đ/kg</span>
+            <span className="r">Thành</span>
+            <span />
           </div>
-        ) : (
-          <button className="btn primary big-btn" onClick={() => setConfirming(true)} disabled={!form.lines.some((l) => l.name.trim())}>
-            Lưu đơn & trừ kho Quận 6
-          </button>
-        )}
-
-        <div className="card totals">
-          <div><small>Tổng số lượng</small><strong>{kgText(sum.units)}</strong></div>
-          <div><small>Tổng khối lượng</small><strong>{kgText(sum.kg)} kg</strong></div>
-          <div><small>Thành tiền (tạm tính)</small><strong>{moneyText(sum.money)}đ</strong></div>
+          {form.lines.map((l, i) => {
+            const line = toLine(l)
+            const kg = lineKg(line)
+            const product = products?.find((p) => p.id === l.productId)
+            return (
+              <div key={l.id} className="ol-item">
+                <div className="ol-row">
+                  <span className="ol-idx">{i + 1}</span>
+                  <label className="c c-name">
+                    <input
+                      data-cell
+                      data-col="name"
+                      data-line={l.id}
+                      list="inv-products"
+                      value={l.name}
+                      onChange={(e) => setLine(l.id, { name: e.target.value })}
+                      onBlur={() => commitName(l.id)}
+                      onKeyDown={onCellKey}
+                      placeholder="Tên hàng…"
+                      autoComplete="off"
+                    />
+                  </label>
+                  <label className="c c-kg">
+                    <span className="cap">Kg/thùng</span>
+                    <input data-cell inputMode="decimal" value={l.kg} onChange={(e) => setLine(l.id, { kg: e.target.value })} onKeyDown={onCellKey} placeholder="34,2" />
+                  </label>
+                  <label className="c c-qty">
+                    <span className="cap">Số lượng</span>
+                    <input data-cell inputMode="decimal" value={l.qty} onChange={(e) => setLine(l.id, { qty: e.target.value })} onKeyDown={onCellKey} placeholder="23" />
+                  </label>
+                  <label className="c c-unit">
+                    <span className="cap">ĐVT</span>
+                    <select value={l.unit} onChange={(e) => setLine(l.id, { unit: e.target.value })}>
+                      {[...new Set([l.unit, ...UNITS])].filter(Boolean).map((u) => <option key={u}>{u}</option>)}
+                    </select>
+                  </label>
+                  <div className="c c-wh">
+                    <span className="cap">Kho</span>
+                    <div className="wh-toggle">
+                      {DEFAULT_WAREHOUSES.map((w) => (
+                        <button
+                          key={w}
+                          type="button"
+                          tabIndex={-1}
+                          className={canonicalWarehouse(l.warehouse) === w ? `on ${shouldDeduct(w) ? 'deduct' : ''}` : ''}
+                          onClick={() => setLine(l.id, { warehouse: w })}
+                          title={shouldDeduct(w) ? `${w}: tự trừ kho` : `${w}: chỉ ghi chú`}
+                        >
+                          {shortWh(w)}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <label className="c c-price">
+                    <span className="cap">Giá đ/kg</span>
+                    <input
+                      data-cell
+                      inputMode="numeric"
+                      value={l.price}
+                      onChange={(e) => {
+                        const n = parsePrice(e.target.value)
+                        setLine(l.id, { price: n == null ? '' : moneyText(n) })
+                      }}
+                      onKeyDown={onCellKey}
+                      placeholder="26.000"
+                    />
+                  </label>
+                  <div className="c c-res">
+                    <strong>{kg != null ? `${kgText(kg)} kg` : '–'}</strong>
+                    <small>{kg != null && line.price != null ? `${moneyText(kg * line.price)}đ` : ''}</small>
+                  </div>
+                  <button className="icon-btn sm c-x" tabIndex={-1} onClick={() => removeLine(l.id)} aria-label="Xoá dòng">✕</button>
+                </div>
+                {l.name.trim() && (
+                  <DeductTag saved={!!form.savedOrderId} line={l} product={product} current={stockOf(l.productId)} />
+                )}
+              </div>
+            )
+          })}
+          <div className="ol-foot">
+            <button className="btn ghost" onClick={() => addLine(true)}>+ Thêm dòng</button>
+            <span className="grow" />
+            <span className="ol-total">
+              <b>{kgText(sum.units)}</b> {form.lines[0]?.unit || 'thùng'} · <b>{kgText(sum.kg)} kg</b>
+              {sum.money > 0 && <> · <b>{moneyText(sum.money)}đ</b></>}
+            </span>
+          </div>
         </div>
+
+        <div className="order-actions">
+          {form.savedOrderId ? (
+            <div className="saved-note grow">✓ Đã lưu đơn #{form.savedOrderId} và trừ kho Quận 6.</div>
+          ) : (
+            <button className="btn primary grow" onClick={() => setConfirming(true)} disabled={!hasLines}>
+              Lưu đơn & trừ kho Q6
+            </button>
+          )}
+          <button className="btn" onClick={reset}>Đơn mới</button>
+        </div>
+        <p className="muted small kbd-hint desktop-only">
+          Enter: sang ô kế · Enter ở ô Giá: xuống dòng mới · Gõ tên hàng đã từng lên đơn → tự điền kg, giá, kho
+        </p>
         <button className="btn primary mobile-only" onClick={() => document.getElementById('inv-out')?.scrollIntoView({ behavior: 'smooth' })}>
           Xem tin nhắn để gửi ↓
         </button>
@@ -284,13 +400,13 @@ export default function InvoicePage() {
             <div className="msg-head">
               <h3>{m.title}</h3>
               {'share' in navigator && (
-                <button className="btn" onClick={() => share(m.text)}>Chia sẻ</button>
+                <button className="btn sm-btn" onClick={() => share(m.text)}>Chia sẻ</button>
               )}
-              <button className={`btn ${copied === m.key ? 'done' : 'primary'}`} onClick={() => doCopy(m.key, m.text)} disabled={!m.text.trim()}>
+              <button className={`btn sm-btn ${copied === m.key ? 'done' : 'primary'}`} onClick={() => doCopy(m.key, m.text)} disabled={!m.text.trim() || !hasLines}>
                 {copied === m.key ? '✓ Đã copy' : 'Copy'}
               </button>
             </div>
-            <pre>{m.text.trim() ? m.text : 'Nhập dòng hàng để soạn tin…'}</pre>
+            <pre>{hasLines ? m.text : 'Nhập dòng hàng để soạn tin…'}</pre>
           </div>
         ))}
         <OrderHistory />
@@ -317,11 +433,11 @@ function DeductTag({ line, product, current, saved }: { line: FormLine; product?
     return shouldDeduct(line.warehouse) ? (
       <div className="tag tag-ok">✓ Đã trừ kho{product ? `: ${product.name} · tồn còn ${fmtQty(current)} ${product.unit}` : ''}</div>
     ) : (
-      <div className="tag tag-note">{canonicalWarehouse(line.warehouse) || 'Chưa chọn kho'}: đã ghi chú trong đơn</div>
+      null
     )
   }
   if (!line.warehouse.trim()) return <div className="tag tag-warn">Chưa chọn kho – sẽ không trừ kho</div>
-  if (!shouldDeduct(line.warehouse)) return <div className="tag tag-note">{line.warehouse}: chỉ ghi chú, không trừ kho</div>
+  if (!shouldDeduct(line.warehouse)) return null // kho khác (Q8): nút kho đã cho biết, không cần nhãn
   if (!product) return <div className="tag tag-warn">Quận 6: chưa khớp mặt hàng trong kho – chọn khi lưu đơn</div>
   const qty = parseQty(line.qty) ?? 0
   const after = (current ?? 0) - qty
