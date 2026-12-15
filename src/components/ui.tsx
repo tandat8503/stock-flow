@@ -127,3 +127,29 @@ export function ProductPicker({ products, value, onChange, autoFocus }: { produc
 export function Empty({ children }: { children: ReactNode }) {
   return <div className="empty">{children}</div>
 }
+
+/**
+ * Ô chọn ngày hiển thị gọn dd/mm/yyyy (Safari iPhone hiển thị ngày rất dài và tràn ô).
+ * Ô date gốc nằm trong suốt phía trên → chạm vào vẫn mở bộ chọn ngày của máy.
+ */
+export function DateInput({ value, onChange, className = '' }: { value: string; onChange: (v: string) => void; className?: string }) {
+  const [y, m, d] = (value || '').split('-')
+  return (
+    <span className={`date-input ${className}`}>
+      <span className="date-text">{value ? `${d}/${m}/${y}` : 'Chọn ngày'}</span>
+      <span className="date-ico" aria-hidden>▾</span>
+      <input
+        type="date"
+        value={value}
+        onChange={(e) => e.target.value && onChange(e.target.value)}
+        onClick={(e) => {
+          try {
+            ;(e.currentTarget as HTMLInputElement & { showPicker?: () => void }).showPicker?.()
+          } catch {
+            /* trình duyệt không hỗ trợ showPicker */
+          }
+        }}
+      />
+    </span>
+  )
+}

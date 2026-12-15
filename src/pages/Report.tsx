@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { useAllMovements, useProducts } from '../lib/repo'
 import { computeReport } from '../lib/stock'
 import { fmtDate, fmtQty, monthRange, normalize } from '../lib/format'
-import { Empty, SearchBox } from '../components/ui'
+import { Empty, SearchBox, DateInput } from '../components/ui'
 
 export default function ReportPage() {
   const products = useProducts()
@@ -42,11 +42,11 @@ export default function ReportPage() {
       <div className="toolbar">
         <label className="field inline">
           <span>Từ</span>
-          <input type="date" value={from} onChange={(e) => setRange([e.target.value, to])} />
+          <DateInput value={from} onChange={(v) => setRange([v, to])} />
         </label>
         <label className="field inline">
           <span>Đến</span>
-          <input type="date" value={to} onChange={(e) => setRange([from, e.target.value])} />
+          <DateInput value={to} onChange={(v) => setRange([from, v])} />
         </label>
         <SearchBox value={q} onChange={setQ} />
         <label className="check">

@@ -9,7 +9,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Issue, MovementKind, Product, Receipt } from '../types'
 import { fmtDate, fmtKg, fmtQty, normalize, parseQty, todayISO } from '../lib/format'
 import { saveMovement } from '../lib/repo'
-import { Modal } from './ui'
+import { Modal, DateInput } from './ui'
 
 interface Line {
   key: string
@@ -166,7 +166,7 @@ export default function MobileEntry({
       <div className="me-head">
         <label className="me-date">
           <span>Ngày</span>
-          <input type="date" value={draft.date} onChange={(e) => setDraft({ ...draft, date: e.target.value || todayISO() })} />
+          <DateInput value={draft.date} onChange={(v) => setDraft({ ...draft, date: v })} />
         </label>
         <label className="me-party">
           <span>{isIssue ? 'Khách hàng' : 'Tên trên phiếu'}</span>

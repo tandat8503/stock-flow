@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { deleteOrder, saveOrderAndDeduct, useOrders, useProducts, useStock } from '../lib/repo'
 import { fmtDate, fmtQty, normalize, parseQty, todayISO } from '../lib/format'
-import { Modal, ProductPicker } from '../components/ui'
+import { Modal, ProductPicker, DateInput } from '../components/ui'
 import { useIsMobile } from '../lib/useIsMobile'
 import type { Order, Product } from '../types'
 import {
@@ -676,7 +676,7 @@ function ConfirmDeduct({
     >
       <label className="field">
         <span>Ngày xuất</span>
-        <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+        <DateInput value={date} onChange={(v) => setDate(v)} />
       </label>
 
       <h4 className="sec">Trừ kho Quận 6 ({deduct.length})</h4>

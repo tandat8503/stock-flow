@@ -7,7 +7,7 @@ import type { Adjustment, Product, StockRow } from '../types'
 import { deleteAdjustment, saveAdjustment, useAdjustments, useProducts } from '../lib/repo'
 import { ADJUST_REASONS } from '../lib/stock'
 import { fmtDate, fmtQty, parseQty, todayISO } from '../lib/format'
-import { Modal } from './ui'
+import { Modal, DateInput } from './ui'
 
 type Mode = 'count' | 'delta'
 
@@ -116,7 +116,7 @@ export function AdjustStockModal({ row, onClose }: { row: StockRow; onClose: () 
       <div className="grid2">
         <label className="field">
           <span>Ngày</span>
-          <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+          <DateInput value={date} onChange={(v) => setDate(v)} />
         </label>
         <label className="field">
           <span>Ghi chú {reason === 'Khác' ? '(bắt buộc)' : ''}</span>

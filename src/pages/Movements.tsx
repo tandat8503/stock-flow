@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { deleteMovement, saveMovement, useMovements, useProducts, useStock } from '../lib/repo'
 import { fmtDate, fmtKg, fmtQty, monthRange, normalize, parseQty, todayISO } from '../lib/format'
 import { validateMovement } from '../lib/stock'
-import { Empty, Modal, ProductPicker, SearchBox } from '../components/ui'
+import { Empty, Modal, ProductPicker, SearchBox, DateInput } from '../components/ui'
 import QuickEntry from '../components/QuickEntry'
 import MobileEntry from '../components/MobileEntry'
 import type { Issue, MovementKind, Product, Receipt } from '../types'
@@ -55,11 +55,11 @@ export default function MovementsPage({ kind }: { kind: MovementKind }) {
       <div className="toolbar">
         <label className="field inline">
           <span>Từ</span>
-          <input type="date" value={from} onChange={(e) => setRange([e.target.value, to])} />
+          <DateInput value={from} onChange={(v) => setRange([v, to])} />
         </label>
         <label className="field inline">
           <span>Đến</span>
-          <input type="date" value={to} onChange={(e) => setRange([from, e.target.value])} />
+          <DateInput value={to} onChange={(v) => setRange([from, v])} />
         </label>
         <SearchBox value={q} onChange={setQ} placeholder="Tìm hàng, khách, ghi chú…" />
 
@@ -214,7 +214,7 @@ function MovementForm({ kind, initial, products, onClose }: { kind: MovementKind
     >
       <label className="field">
         <span>Ngày</span>
-        <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+        <DateInput value={date} onChange={(v) => setDate(v)} />
       </label>
       <label className="field">
         <span>Tên hàng</span>
